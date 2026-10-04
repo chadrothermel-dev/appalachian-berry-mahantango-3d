@@ -33,6 +33,24 @@ Formed during the late Paleozoic **Alleghanian Orogeny** (~320–280 Ma), this l
 - **Villages & Settlements**: Lenkerville, Killinger, Loyalton, Wiconisco, Spring Glen, Sacramento, Klingerstown, Dalmatia, Hebe, Hickory Corners.
 - **Border Corridors**: Halifax & Harrisburg (South), Herndon & Sunbury (North), Valley View & Hegins (East), Tower City & Pottsville (East).
 
+## v2 — Expanded Region (Oct 2026)
+
+The interactive viewer now covers **~37 × 28 mi** (40.375–40.775°N, 77.12–76.42°W): Duncannon and the Juniata confluence north to Line Mountain and Herndon, Liverpool and Perry County east to Hegins, Tower City and Swatara Gap.
+
+- **Finer terrain:** 740 × 557 DEM grid at ~80 m (v1: 306 × 182 at ~116 m), from USGS 3DEP via AWS Terrain Tiles.
+- **Painted map texture:** hypsometric tint, slope shading, antialiased 100-ft contours (500-ft index), river and lake polygons with islands, streams, US/PA routes with shields, local roads, rail, and county/township lines. Each layer can be toggled.
+- **267 features from OpenStreetMap plus the curated v1 notes:** 15 boroughs, 10 villages, 142 hamlets (shown when zoomed in), 23 named ridges, 17 summits, 26 creeks/rivers, overlooks, State Game Lands and parks. Every pin shows its township and county.
+- **New UI:** place search, regional gateways (Harrisburg / Sunbury / Pottsville / Lewistown), "Halifax & Peters" and "Juniata Mouth" camera presets, and a probe that names the nearest place.
+
+Rebuild:
+
+```bash
+python fetch_region.py   # DEM + OSM -> terrain_data.json (downloads cached in ./cache)
+python build_viewer.py   # terrain_data.json -> index.html / appalachian_3d_viewer.html
+```
+
+Curated text for new places lives in `region_curated.json`. The v1 files are kept in `v1_backup/`.
+
 ## Running Locally
 
 Simply open `index.html` in any web browser, or run a local HTTP server:

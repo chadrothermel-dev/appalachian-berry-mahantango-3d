@@ -1,0 +1,42 @@
+{
+  "features": [
+    {"name": "Juniata–Susquehanna Confluence", "lat": 40.4155, "lon": -77.0135, "type": "river", "category": "geomorphic",
+     "desc": "The Juniata River, draining much of central Pennsylvania, joins the Susquehanna just above Duncannon and Clarks Ferry."},
+
+    {"name": "Halifax", "lat": 40.4673, "lon": -76.9311, "type": "borough", "category": "settlement",
+     "desc": "Northern Dauphin County river borough on the east bank of the Susquehanna along PA-147, in the valley between Peters and Berry Mountains."},
+    {"name": "Duncannon", "lat": 40.3981, "lon": -77.0311, "type": "borough", "category": "settlement",
+     "desc": "Perry County borough near the Juniata–Susquehanna confluence. The Appalachian Trail passes straight through town before crossing the river at Clarks Ferry."},
+    {"name": "Liverpool", "lat": 40.5717, "lon": -76.9908, "type": "borough", "category": "settlement",
+     "desc": "Perry County river borough on the west bank of the Susquehanna along US-11/15, facing Millersburg across the water."},
+    {"name": "Herndon", "lat": 40.7095, "lon": -76.8494, "type": "borough", "category": "settlement",
+     "desc": "Northumberland County river borough on the east bank of the Susquehanna along PA-147."},
+    {"name": "Tower City", "lat": 40.5895, "lon": -76.5527, "type": "borough", "category": "settlement",
+     "desc": "Schuylkill County borough in Williams Valley along US-209; a historic anthracite town at the western edge of the Southern Coal Field."},
+
+    {"name": "Susquehanna River", "type": "river", "category": "water",
+     "desc": "The longest river on the U.S. East Coast. It is older than the folds it crosses, so it cuts a water gap through every ridge in the model."},
+    {"name": "Juniata River", "type": "river", "category": "water",
+     "desc": "Major Susquehanna tributary draining central Pennsylvania; it enters from the west and joins the Susquehanna near Duncannon."},
+    {"name": "Wiconisco Creek", "type": "stream", "category": "water",
+     "desc": "Drains Williams Valley and Lykens Valley westward past Tower City, Williamstown, Lykens and Elizabethville to the Susquehanna at Millersburg."},
+    {"name": "Armstrong Creek", "type": "stream", "category": "water",
+     "desc": "Drains Armstrong Valley between Peters and Berry Mountains and enters the Susquehanna at Halifax."},
+    {"name": "Mahantango Creek", "type": "stream", "category": "water",
+     "desc": "Flows west through the valley north of Mahantango Mountain past Klingerstown and Pillow to the Susquehanna."}
+  ],
+  "border_corridors": [
+    {"id": "south", "name": "Harrisburg", "direction": "South", "route": "US-22/322 & PA-147 via Clarks Ferry",
+     "distance": "~15 mi beyond the south edge", "lat": 40.395, "lon": -76.995,
+     "desc": "River corridor south through the Peters Mountain gap toward Dauphin and Harrisburg."},
+    {"id": "north", "name": "Sunbury", "direction": "North", "route": "PA-147 / US-11-15 along the river",
+     "distance": "~20 mi beyond the north edge", "lat": 40.760, "lon": -76.865,
+     "desc": "River corridor north past Herndon toward Sunbury and the West Branch confluence."},
+    {"id": "east", "name": "Pottsville", "direction": "East", "route": "US-209 via Tower City / PA-25 via Hegins",
+     "distance": "~20 mi beyond the east edge", "lat": 40.600, "lon": -76.450,
+     "desc": "Williams Valley and Hegins Valley lead east into the Southern Anthracite Coal Field."},
+    {"id": "west", "name": "Lewistown", "direction": "West", "route": "US-22/322 up the Juniata",
+     "distance": "~40 mi beyond the west edge", "lat": 40.450, "lon": -77.100,
+     "desc": "The Juniata River corridor climbs west through Perry and Juniata Counties."}
+  ]
+}

@@ -7,7 +7,12 @@ data_path = os.path.join(OUT_DIR, "terrain_data.json")
 with open(data_path, "r", encoding="utf-8") as f:
     terrain_data = json.load(f)
 
-terrain_json_str = json.dumps(terrain_data, separators=(',', ':'))
+terrain_json_str = json.dumps(terrain_data, separators=(',', ':'), ensure_ascii=False)
+
+feature_count = len(terrain_data["features"])
+settlement_count = sum(1 for f in terrain_data["features"] if f["category"] == "settlement")
+w_km, h_km = terrain_data["size_km"]
+size_text = f"{w_km * 0.621371:.0f} × {h_km * 0.621371:.0f} mile"
 
 html_content = f"""<!DOCTYPE html>
 <html lang="en">
@@ -481,6 +486,57 @@ html_content = f"""<!DOCTYPE html>
         .tag-pill.bor {{ background: #b45309; color: #fff; }}
         .tag-pill.vil {{ background: #0369a1; color: #fff; }}
         .tag-pill.geo {{ background: #b91c1c; color: #fff; }}
+        .tag-pill.wat {{ background: #0e7490; color: #fff; }}
+        .tag-pill.cul {{ background: #4d7c0f; color: #fff; }}
+        .tag-pill.ham {{ background: #334155; color: #e2e8f0; }}
+
+        .poi-label.hamlet {{
+            border-color: #64748b;
+            color: #cbd5e1;
+            padding: 2px 6px;
+            font-size: 0.64rem;
+            font-weight: 500;
+            background: rgba(15, 23, 42, 0.82);
+        }}
+        .poi-label.peak {{ border-color: #fb923c; color: #ffedd5; }}
+        .poi-label.stream {{
+            border-color: #22d3ee;
+            color: #cffafe;
+            font-style: italic;
+            background: rgba(8, 47, 73, 0.88);
+        }}
+        .poi-label.park, .poi-label.landmark {{ border-color: #84cc16; color: #ecfccb; }}
+        .poi-label.gateway {{ border-color: #a78bfa; color: #ede9fe; }}
+
+        .layer-key {{
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3px 10px;
+            margin-top: 8px;
+            padding-top: 7px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.64rem;
+            color: #94a3b8;
+        }}
+        .layer-key span {{ display: flex; align-items: center; gap: 6px; }}
+        .layer-key i {{ display: inline-block; width: 18px; height: 0; border-top: 3px solid; flex: none; }}
+        .layer-key i.dash {{ border-top-style: dashed; }}
+        .legend-source {{ margin-top: 6px; font-size: 0.56rem; color: #64748b; line-height: 1.3; }}
+
+        #place-search {{
+            width: 100%;
+            margin: 2px 0 8px;
+            padding: 7px 9px;
+            border-radius: 6px;
+            border: 1px solid #475569;
+            background: #0f172a;
+            color: #f1f5f9;
+            font-size: 0.74rem;
+            outline: none;
+        }}
+        #place-search:focus {{ border-color: #38bdf8; }}
+        #modal-place {{ font-size: 0.72rem; color: #a5b4fc; margin: -4px 0 8px; }}
+        #probe-near {{ font-size: 0.66rem; color: #fbbf24; margin-top: 2px; font-family: monospace; }}
 
         .nav-hint {{
             margin-top: 8px;
@@ -1111,12 +1167,12 @@ html_content = f"""<!DOCTYPE html>
                 <span class="title-text">Appalachian 3D<span class="title-text-extra"> Topography</span></span>
                 <span class="badge-pill">USGS DEM</span>
                 <span class="badge-pill badge-pa">PA</span>
-                <span class="badge-pill badge-towns">17 Towns</span>
+                <span class="badge-pill badge-towns">{settlement_count} Places</span>
                 <button id="toggle-title-btn" class="card-collapse-btn" style="margin-left: auto;" title="Collapse / Expand Description"><span>▾</span></button>
             </h1>
             <div class="card-content">
                 <p class="subtitle" style="margin-top: 4px;">
-                    3D topological model of <strong>Mahantango Mountain</strong> (North), <strong>Berry Mountain</strong> (South), the intervening <strong>Lykens Valley</strong>, and its historic settlement network.
+                    {size_text} 3D model of the Ridge-and-Valley from <strong>Peters Mountain</strong> and the <strong>Juniata confluence</strong> to <strong>Line Mountain</strong>, centred on <strong>Berry Mountain</strong>, <strong>Lykens Valley</strong> and <strong>Mahantango Mountain</strong>. Includes roads, streams, rail, township lines, 100-ft contours and {feature_count} labelled places.
                 </p>
             </div>
         </div>
@@ -1126,34 +1182,22 @@ html_content = f"""<!DOCTYPE html>
         <h3>Terrain Cursor Probe</h3>
         <div id="probe-val">-- ft</div>
         <div id="probe-sub">Lat: -- | Lon: --</div>
+        <div id="probe-near"></div>
     </div>
 
     <!-- Regional Border Corridors -->
     <div class="corridors-card" id="corridors-card">
         <div class="corridor-title">
-            <span><span class="corridor-title-extra">Bordering </span>Corridors</span>
+            <span>Find &amp; <span class="corridor-title-extra">Regional </span>Gateways</span>
             <div style="display: flex; align-items: center; gap: 6px;">
-                <span class="corridor-orient-hint" style="font-size: 0.65rem; color: #38bdf8;">Click to Orient</span>
-                <button id="toggle-corridors-btn" class="card-collapse-btn" title="Collapse / Expand Corridors"><span>▾</span></button>
+                <span class="corridor-orient-hint" style="font-size: 0.65rem; color: #38bdf8;">Click to Fly</span>
+                <button id="toggle-corridors-btn" class="card-collapse-btn" title="Collapse / Expand Gateways"><span>▾</span></button>
             </div>
         </div>
         <div class="card-content">
-            <div class="corridor-item" id="corr-halifax">
-                <div><strong>◄ South: Halifax</strong><br><span>PA-147 / River (~6 mi)</span></div>
-                <span style="font-size: 0.8rem;">↓</span>
-            </div>
-            <div class="corridor-item" id="corr-herndon">
-                <div><strong>▲ North: Herndon</strong><br><span>PA-147 / Sunbury (~3 mi)</span></div>
-                <span style="font-size: 0.8rem;">↑</span>
-            </div>
-            <div class="corridor-item" id="corr-hegins">
-                <div><strong>East: Valley View &amp; Hegins ►</strong><br><span>PA-25 / Hegins Valley (~5 mi)</span></div>
-                <span style="font-size: 0.8rem;">→</span>
-            </div>
-            <div class="corridor-item" id="corr-towercity">
-                <div><strong>East: Tower City ►</strong><br><span>US-209 / Coal Field (~4 mi)</span></div>
-                <span style="font-size: 0.8rem;">→</span>
-            </div>
+            <input id="place-search" list="place-list" placeholder="Search {feature_count} towns, ridges, creeks…" autocomplete="off">
+            <datalist id="place-list"></datalist>
+            <div id="corridor-list"></div>
         </div>
     </div>
 
@@ -1190,9 +1234,9 @@ html_content = f"""<!DOCTYPE html>
             <div class="control-group">
                 <label>
                     <span>Vertical Relief Exaggeration</span>
-                    <span class="val-badge" id="exag-val">2.5x</span>
+                    <span class="val-badge" id="exag-val">3.0x</span>
                 </label>
-                <input type="range" id="exag-slider" min="1.0" max="5.0" step="0.1" value="2.5">
+                <input type="range" id="exag-slider" min="1.0" max="6.0" step="0.1" value="3.0">
             </div>
 
             <div class="control-group">
@@ -1211,7 +1255,21 @@ html_content = f"""<!DOCTYPE html>
                     <button class="action-btn" id="btn-lykens">Eastern Mining</button>
                     <button class="action-btn" id="btn-gap">River Gap</button>
                     <button class="action-btn" id="btn-mahantango">North Gaps</button>
+                    <button class="action-btn" id="btn-south">Halifax &amp; Peters</button>
+                    <button class="action-btn" id="btn-confluence">Juniata Mouth</button>
                     <button class="action-btn" id="btn-topdown">Top-Down Map</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>Map Layers</label>
+                <div class="btn-group-3">
+                    <button class="action-btn active" id="lyr-roads">Roads</button>
+                    <button class="action-btn active" id="lyr-water">Streams</button>
+                    <button class="action-btn active" id="lyr-contours">Contours</button>
+                    <button class="action-btn active" id="lyr-rail">Rail</button>
+                    <button class="action-btn active" id="lyr-bounds">Boundaries</button>
+                    <button class="action-btn active" id="lyr-hamlets">Hamlets</button>
                 </div>
             </div>
 
@@ -1252,6 +1310,7 @@ html_content = f"""<!DOCTYPE html>
             <button id="modal-x-btn" class="header-btn close-btn" style="min-width: 32px; min-height: 32px; margin-left: 8px;" title="Close Modal">✕</button>
         </div>
         <div class="feat-elev" id="modal-elev">Elevation: -- ft AMSL</div>
+        <div id="modal-place"></div>
         <div class="feat-desc" id="modal-desc">Description of the town or feature.</div>
         <div class="modal-btns">
             <button class="action-btn" id="modal-fly-btn" style="background:#0284c7; color:#fff;">Fly Here</button>
@@ -1269,12 +1328,18 @@ html_content = f"""<!DOCTYPE html>
         </div>
         <div class="card-content">
             <div class="legend-bar"></div>
-            <div class="legend-ticks">
-                <span>360ft (River)</span>
-                <span>600ft (Valley)</span>
-                <span>1,100ft</span>
-                <span>1,745ft (Peak)</span>
+            <div class="legend-ticks" id="legend-ticks"></div>
+            <div class="layer-key">
+                <span><i style="border-color:#f97316"></i>US / PA route</span>
+                <span><i style="border-color:#fde68a"></i>Local road</span>
+                <span><i style="border-color:#38bdf8"></i>Stream / river</span>
+                <span><i class="dash" style="border-color:#e2e8f0"></i>Railroad</span>
+                <span><i class="dash" style="border-color:#c084fc"></i>County line</span>
+                <span><i class="dash" style="border-color:#94a3b8"></i>Township</span>
+                <span><i style="border-color:#3f2a14; border-top-width:1px"></i>100-ft contour</span>
+                <span><i style="border-color:#1e1205; border-top-width:2px"></i>500-ft index</span>
             </div>
+            <div class="legend-source">Elevation: USGS 3DEP via AWS Terrain Tiles · Map data © OpenStreetMap contributors (ODbL)</div>
         </div>
     </div>
 
@@ -1299,7 +1364,7 @@ html_content = f"""<!DOCTYPE html>
         let pois = [];
         let isTouring = false;
         let tourAngle = 0;
-        let currentExaggeration = 2.5;
+        let currentExaggeration = 3.0;
         let labelFilter = "all"; // "all", "major", "off"
         let raycaster = new THREE.Raycaster();
         let mouse = new THREE.Vector2();
@@ -1313,11 +1378,23 @@ html_content = f"""<!DOCTYPE html>
         const LONS = TERRAIN_DATA.lons;
         const MIN_E = TERRAIN_DATA.elev_min_ft;
         const MAX_E = TERRAIN_DATA.elev_max_ft;
+        const B = TERRAIN_DATA.bounds;
+        const OVL = TERRAIN_DATA.overlays || {{ roads: [], streams: [], water: [], rails: [], boundaries: [] }};
 
+        // Flat copy of the DEM for fast bilinear sampling
+        const ELEVF = new Float32Array(ROWS * COLS);
+        for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) ELEVF[r * COLS + c] = ELEV[r][c];
+
+        // World is 120 units wide; height and relief follow the true km footprint (1.0x = true scale)
+        const SIZE_KM = TERRAIN_DATA.size_km || [35.4, 21.1];
         const WORLD_W = 120.0;
-        const WORLD_H = WORLD_W * (ROWS / COLS);
-        const BASE_RELIEF_UNIT = 1.433;
+        const WORLD_H = WORLD_W * (SIZE_KM[1] / SIZE_KM[0]);
+        const BASE_RELIEF_UNIT = ((MAX_E - MIN_E) * 0.0003048) * (WORLD_W / SIZE_KM[0]);
         const PEDESTAL_BASE_Y = -1.8;
+        const IS_MOBILE = window.innerWidth <= 768 || window.innerHeight <= 500;
+
+        const layers = {{ roads: true, water: true, contours: true, rail: true, bounds: true, hamlets: true }};
+        let mapCanvas, mapCtx, mapTexture, baseLayer, contourLayer;
 
         let isCamTransitioning = false;
         let camStartPos = new THREE.Vector3();
@@ -1331,7 +1408,7 @@ html_content = f"""<!DOCTYPE html>
 
             scene = new THREE.Scene();
             scene.background = new THREE.Color(0x080c16);
-            scene.fog = new THREE.FogExp2(0x080c16, 0.0032);
+            scene.fog = new THREE.FogExp2(0x080c16, 0.0026);
 
             camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.5, 1200);
             camera.position.set(-45, 16, 12);
@@ -1363,14 +1440,14 @@ html_content = f"""<!DOCTYPE html>
             sunLight = new THREE.DirectionalLight(0xfffaed, 1.45);
             updateSunPosition(315);
             sunLight.castShadow = true;
-            sunLight.shadow.mapSize.width = 2048;
-            sunLight.shadow.mapSize.height = 2048;
+            sunLight.shadow.mapSize.width = IS_MOBILE ? 2048 : 4096;
+            sunLight.shadow.mapSize.height = IS_MOBILE ? 2048 : 4096;
             sunLight.shadow.camera.near = 10;
             sunLight.shadow.camera.far = 250;
-            sunLight.shadow.camera.left = -70;
-            sunLight.shadow.camera.right = 70;
-            sunLight.shadow.camera.top = 50;
-            sunLight.shadow.camera.bottom = -50;
+            sunLight.shadow.camera.left = -WORLD_W * 0.62;
+            sunLight.shadow.camera.right = WORLD_W * 0.62;
+            sunLight.shadow.camera.top = WORLD_H * 0.62;
+            sunLight.shadow.camera.bottom = -WORLD_H * 0.62;
             sunLight.shadow.bias = -0.0004;
             scene.add(sunLight);
 
@@ -1413,6 +1490,28 @@ html_content = f"""<!DOCTYPE html>
             document.getElementById("btn-gap").addEventListener("click", () => setCameraView("gap", true));
             document.getElementById("btn-mahantango").addEventListener("click", () => setCameraView("mahantango", true));
             document.getElementById("btn-topdown").addEventListener("click", () => setCameraView("topdown", true));
+            document.getElementById("btn-south").addEventListener("click", () => setCameraView("south", true));
+            document.getElementById("btn-confluence").addEventListener("click", () => setCameraView("confluence", true));
+
+            // Map layer toggles
+            Object.keys(layers).forEach(key => {{
+                const btn = document.getElementById("lyr-" + key);
+                btn.addEventListener("click", () => {{
+                    layers[key] = !layers[key];
+                    btn.classList.toggle("active", layers[key]);
+                    if (key === "hamlets") setLabelFilter(labelFilter);
+                    else composeMap();
+                }});
+            }});
+
+            // Legend ticks from the actual DEM range
+            const tickVals = [MIN_E, 600, (MIN_E + MAX_E) / 2, MAX_E];
+            const tickNames = ["River", "Valleys", "", "Summit"];
+            document.getElementById("legend-ticks").innerHTML = tickVals.map((v, i) =>
+                "<span>" + Math.round(v).toLocaleString() + "ft" + (tickNames[i] ? " (" + tickNames[i] + ")" : "") + "</span>").join("");
+            const lt = [0, (600 - MIN_E) / (MAX_E - MIN_E), 0.5, 0.72, 1].map(t => Math.max(0, Math.min(1, t)));
+            document.querySelector(".legend-bar").style.background = "linear-gradient(to right," +
+                lt.map(t => "#" + getElevationColor(MIN_E + t * (MAX_E - MIN_E)).getHexString() + " " + (t * 100).toFixed(0) + "%").join(",") + ")";
             document.getElementById("btn-regional").addEventListener("click", () => setCameraView("regional", true));
 
             // Label filter buttons
@@ -1425,19 +1524,48 @@ html_content = f"""<!DOCTYPE html>
             document.getElementById("wire-btn").addEventListener("click", toggleWireframe);
             document.getElementById("reset-btn").addEventListener("click", () => setCameraView("valley", true));
 
-            // Corridor Click Handlers
-            document.getElementById("corr-halifax").addEventListener("click", () => {{
-                flyToCoords(-76.957, 40.525, new THREE.Vector3(-76.957, 40.560, 0), true);
+            // Regional gateways: fly to the map edge looking outward along the corridor
+            const arrows = {{ South: "↓", North: "↑", East: "→", West: "←" }};
+            const bearings = {{ South: 0, North: 180, East: 270, West: 90 }};
+            const corrList = document.getElementById("corridor-list");
+            (TERRAIN_DATA.border_corridors || []).forEach(cor => {{
+                if (cor.lat === undefined) return;
+                const item = document.createElement("div");
+                item.className = "corridor-item";
+                item.title = cor.desc;
+                item.innerHTML = "<div><strong>" + cor.direction + ": " + cor.name + "</strong><br><span>" +
+                    cor.route + " · " + cor.distance + "</span></div><span style=\\"font-size: 0.8rem;\\">" + (arrows[cor.direction] || "") + "</span>";
+                item.addEventListener("click", () => {{
+                    const v = viewFrom(cor.lat, cor.lon, 20, bearings[cor.direction] || 0, 36);
+                    animateCameraTo(v.cam, v.target);
+                }});
+                corrList.appendChild(item);
             }});
-            document.getElementById("corr-herndon").addEventListener("click", () => {{
-                flyToCoords(-76.907, 40.660, new THREE.Vector3(-76.907, 40.620, 0), true);
+
+            // Place search
+            const dl = document.getElementById("place-list");
+            const byName = {{}};
+            TERRAIN_DATA.features.slice().sort((a, b) => a.name.localeCompare(b.name)).forEach(f => {{
+                byName[f.name.toLowerCase()] = f;
+                const o = document.createElement("option");
+                o.value = f.name;
+                o.label = f.type + (f.muni ? " · " + f.muni : "");
+                dl.appendChild(o);
             }});
-            document.getElementById("corr-hegins").addEventListener("click", () => {{
-                flyToCoords(-76.620, 40.630, new THREE.Vector3(-76.660, 40.630, 0), true);
-            }});
-            document.getElementById("corr-towercity").addEventListener("click", () => {{
-                flyToCoords(-76.618, 40.582, new THREE.Vector3(-76.660, 40.582, 0), true);
-            }});
+            const search = document.getElementById("place-search");
+            const runSearch = () => {{
+                const q = search.value.trim().toLowerCase();
+                if (!q) return;
+                const f = byName[q] || TERRAIN_DATA.features.find(x => x.name.toLowerCase().startsWith(q));
+                if (f) {{
+                    if (f.type === "hamlet" && !layers.hamlets) document.getElementById("lyr-hamlets").click();
+                    flyToFeature(f);
+                    openFeatureModal(f);
+                    search.blur();
+                }}
+            }};
+            search.addEventListener("change", runSearch);
+            search.addEventListener("keydown", (e) => {{ if (e.key === "Enter") runSearch(); }});
 
             // Modal Handlers
             const closeModal = () => {{
@@ -1484,11 +1612,7 @@ html_content = f"""<!DOCTYPE html>
             sunLight.position.set(Math.cos(rad) * dist, 55, Math.sin(rad) * dist);
         }}
 
-        function getElevationColor(e, lon) {{
-            if (lon < -76.93 && e <= 385) {{
-                return new THREE.Color(0x0284c7);
-            }}
-
+        function getElevationColor(e) {{
             const t = Math.max(0, Math.min(1, (e - MIN_E) / (MAX_E - MIN_E)));
             const color = new THREE.Color();
 
@@ -1511,34 +1635,234 @@ html_content = f"""<!DOCTYPE html>
             return zNorm * BASE_RELIEF_UNIT * currentExaggeration;
         }}
 
+        // Bilinear DEM sample at fractional grid (row, col)
+        function sampleGrid(r, c) {{
+            r = Math.max(0, Math.min(ROWS - 1.0001, r));
+            c = Math.max(0, Math.min(COLS - 1.0001, c));
+            const r0 = r | 0, c0 = c | 0, fr = r - r0, fc = c - c0;
+            const i = r0 * COLS + c0;
+            const top = ELEVF[i] + (ELEVF[i + 1] - ELEVF[i]) * fc;
+            const bot = ELEVF[i + COLS] + (ELEVF[i + COLS + 1] - ELEVF[i + COLS]) * fc;
+            return top + (bot - top) * fr;
+        }}
+
+        function sampleElev(lat, lon) {{
+            return sampleGrid((B.lat_max - lat) / (B.lat_max - B.lat_min) * (ROWS - 1),
+                              (lon - B.lon_min) / (B.lon_max - B.lon_min) * (COLS - 1));
+        }}
+
+        // ------------------------------------------------------------------
+        // Painted map texture: hypsometric tint + slope shading (base layer),
+        // 100-ft contours (cached layer), then vector overlays per toggle.
+        // ------------------------------------------------------------------
+        function buildMapLayers(maxTex) {{
+            const W = Math.min(maxTex, IS_MOBILE ? 2048 : 4096);
+            const H = Math.round(W * WORLD_H / WORLD_W);
+            const makeCanvas = () => {{ const c = document.createElement("canvas"); c.width = W; c.height = H; return c; }};
+
+            const lut = [];
+            for (let i = 0; i < 256; i++) {{
+                const col = getElevationColor(MIN_E + (i / 255) * (MAX_E - MIN_E));
+                lut.push([col.r * 255, col.g * 255, col.b * 255]);
+            }}
+
+            baseLayer = makeCanvas();
+            contourLayer = makeCanvas();
+            const bctx = baseLayer.getContext("2d");
+            const cctx = contourLayer.getContext("2d");
+            const base = bctx.createImageData(W, H);
+            const cont = cctx.createImageData(W, H);
+            const bd = base.data, cd = cont.data;
+
+            const INTERVAL = 100, INDEX = 500;
+            const ry = (ROWS - 1) / (H - 1), cx = (COLS - 1) / (W - 1);
+            const cellM = (SIZE_KM[0] * 1000) / (COLS - 1);
+
+            for (let y = 0; y < H; y++) {{
+                const r = y * ry;
+                for (let x = 0; x < W; x++) {{
+                    const c = x * cx;
+                    const e = sampleGrid(r, c);
+                    const p = y * W + x;
+
+                    // slope shade: darken steep flanks, lift flats (direction-free so it works with any sun angle)
+                    const dx = sampleGrid(r, c + 0.6) - sampleGrid(r, c - 0.6);
+                    const dy = sampleGrid(r + 0.6, c) - sampleGrid(r - 0.6, c);
+                    const gradFt = Math.sqrt(dx * dx + dy * dy) / 1.2;          // ft per grid cell
+                    const slope = gradFt * 0.3048 / cellM;
+                    const shade = 1.06 - Math.min(0.32, slope * 0.9);
+
+                    // antialiased contours: pixel distance to the nearest contour line
+                    const gradPx = Math.max(1e-4, gradFt * cx);                  // ft per texture pixel
+                    const level = Math.round(e / INTERVAL) * INTERVAL;
+                    const distPx = Math.abs(e - level) / gradPx;
+                    const isIndex = level % INDEX === 0;
+                    const spacingPx = INTERVAL / gradPx;                        // gap between neighbouring lines
+                    const halfW = isIndex ? 1.3 : 0.75;
+                    let a = Math.max(0, Math.min(1, halfW + 0.5 - distPx));
+                    if (!isIndex) a *= Math.max(0, Math.min(1, (spacingPx - 3) / 4)); // fade where lines crowd
+                    if (a > 0) {{
+                        cd[p * 4] = isIndex ? 30 : 63;
+                        cd[p * 4 + 1] = isIndex ? 18 : 42;
+                        cd[p * 4 + 2] = isIndex ? 5 : 20;
+                        cd[p * 4 + 3] = a * (isIndex ? 190 : 110);
+                    }}
+
+                    const t = Math.max(0, Math.min(255, Math.round((e - MIN_E) / (MAX_E - MIN_E) * 255)));
+                    const col = lut[t];
+                    bd[p * 4] = col[0] * shade;
+                    bd[p * 4 + 1] = col[1] * shade;
+                    bd[p * 4 + 2] = col[2] * shade;
+                    bd[p * 4 + 3] = 255;
+                }}
+            }}
+            bctx.putImageData(base, 0, 0);
+            cctx.putImageData(cont, 0, 0);
+
+            mapCanvas = makeCanvas();
+            mapCtx = mapCanvas.getContext("2d");
+            mapTexture = new THREE.CanvasTexture(mapCanvas);
+            mapTexture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+            composeMap();
+        }}
+
+        function toPx(lon, lat) {{
+            return [(lon - B.lon_min) / (B.lon_max - B.lon_min) * mapCanvas.width,
+                    (B.lat_max - lat) / (B.lat_max - B.lat_min) * mapCanvas.height];
+        }}
+
+        function tracePath(ctx, p, close) {{
+            for (let i = 0; i < p.length; i += 2) {{
+                const [x, y] = toPx(p[i], p[i + 1]);
+                if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }}
+            if (close) ctx.closePath();
+        }}
+
+        function strokeAll(ctx, items, width, color, dash) {{
+            ctx.beginPath();
+            items.forEach(it => tracePath(ctx, it.p, false));
+            ctx.lineWidth = width;
+            ctx.strokeStyle = color;
+            ctx.setLineDash(dash || []);
+            ctx.stroke();
+            ctx.setLineDash([]);
+        }}
+
+        const ROAD_STYLE = {{
+            motorway: {{ w: 7.5, fill: "#ef4444", rank: 5 }},
+            trunk:    {{ w: 6.5, fill: "#f97316", rank: 4 }},
+            primary:  {{ w: 5.5, fill: "#fb923c", rank: 3 }},
+            secondary:{{ w: 4.2, fill: "#facc15", rank: 2 }},
+            tertiary: {{ w: 2.8, fill: "#fde68a", rank: 1 }}
+        }};
+
+        function composeMap() {{
+            if (!mapCtx) return;
+            const ctx = mapCtx;
+            const k = mapCanvas.width / 4096; // line widths are authored for a 4096px texture
+            ctx.lineJoin = "round";
+            ctx.lineCap = "round";
+            ctx.drawImage(baseLayer, 0, 0);
+            if (layers.contours) ctx.drawImage(contourLayer, 0, 0);
+
+            if (layers.water) {{
+                ctx.fillStyle = "#1d6fb8";
+                OVL.water.forEach(w => {{
+                    ctx.beginPath();
+                    w.rings.forEach(r => tracePath(ctx, r, true));
+                    ctx.fill("evenodd");
+                }});
+                strokeAll(ctx, OVL.streams.filter(s => !s.n), 1.6 * k, "rgba(56,189,248,0.75)");
+                strokeAll(ctx, OVL.streams.filter(s => s.n && s.k !== "river"), 2.8 * k, "#38bdf8");
+                strokeAll(ctx, OVL.streams.filter(s => s.k === "river"), 5 * k, "#1d6fb8");
+            }}
+
+            if (layers.bounds) {{
+                strokeAll(ctx, OVL.boundaries.filter(b => b.lvl === 8), 2.2 * k, "rgba(226,232,240,0.55)", [10 * k, 7 * k]);
+                strokeAll(ctx, OVL.boundaries.filter(b => b.lvl === 6), 7 * k, "rgba(192,132,252,0.35)");
+                strokeAll(ctx, OVL.boundaries.filter(b => b.lvl === 6), 3 * k, "#c084fc", [18 * k, 9 * k]);
+            }}
+
+            if (layers.rail) {{
+                strokeAll(ctx, OVL.rails, 4 * k, "#1e293b");
+                strokeAll(ctx, OVL.rails, 2 * k, "#e2e8f0", [10 * k, 10 * k]);
+            }}
+
+            if (layers.roads) {{
+                const order = Object.keys(ROAD_STYLE).sort((a, b) => ROAD_STYLE[a].rank - ROAD_STYLE[b].rank);
+                order.forEach(cls => {{
+                    const s = ROAD_STYLE[cls];
+                    strokeAll(ctx, OVL.roads.filter(r => r.c === cls), (s.w + 2.4) * k, "rgba(15,23,42,0.85)");
+                }});
+                order.forEach(cls => {{
+                    const s = ROAD_STYLE[cls];
+                    strokeAll(ctx, OVL.roads.filter(r => r.c === cls), s.w * k, s.fill);
+                }});
+                drawRouteShields(ctx, k);
+            }}
+            if (mapTexture) mapTexture.needsUpdate = true;
+        }}
+
+        // Route shields ("US 209", "PA 147") placed along each numbered route, spaced apart
+        function drawRouteShields(ctx, k) {{
+            const placed = [];
+            const byRef = {{}};
+            OVL.roads.forEach(r => {{
+                if (!r.r) return;
+                r.r.split(";").forEach(ref => {{
+                    ref = ref.trim();
+                    if (!/^(US|PA|I)[ -]/.test(ref)) return;
+                    (byRef[ref] = byRef[ref] || []).push(r);
+                }});
+            }});
+            ctx.font = "bold " + Math.round(17 * k) + "px Segoe UI, Arial, sans-serif";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            Object.keys(byRef).forEach(ref => {{
+                const ways = byRef[ref].slice().sort((a, b) => b.p.length - a.p.length);
+                let count = 0;
+                for (const w of ways) {{
+                    if (count >= 4) break;
+                    const mid = (Math.floor(w.p.length / 4)) * 2;
+                    const [x, y] = toPx(w.p[mid], w.p[mid + 1]);
+                    if (x < 30 || y < 20 || x > mapCanvas.width - 30 || y > mapCanvas.height - 20) continue;
+                    if (placed.some(p => Math.hypot(p[0] - x, p[1] - y) < 380 * k)) continue;
+                    placed.push([x, y]);
+                    count++;
+                    const label = ref.replace(" ", "-");
+                    const tw = ctx.measureText(label).width + 14 * k;
+                    const th = 23 * k;
+                    const isUS = ref.startsWith("US") || ref.startsWith("I");
+                    ctx.fillStyle = isUS ? "#f8fafc" : "#1e3a8a";
+                    ctx.strokeStyle = isUS ? "#0f172a" : "#facc15";
+                    ctx.lineWidth = 2 * k;
+                    ctx.beginPath();
+                    ctx.rect(x - tw / 2, y - th / 2, tw, th);
+                    ctx.fill();
+                    ctx.stroke();
+                    ctx.fillStyle = isUS ? "#0f172a" : "#facc15";
+                    ctx.fillText(label, x, y + 1);
+                }}
+            }});
+        }}
+
         function buildTerrainMesh() {{
             const geom = new THREE.PlaneGeometry(WORLD_W, WORLD_H, COLS - 1, ROWS - 1);
             geom.rotateX(-Math.PI / 2);
 
             const pos = geom.attributes.position;
-            const colors = new Float32Array(pos.count * 3);
-
             for (let i = 0; i < pos.count; i++) {{
-                const r = Math.floor(i / COLS);
-                const c = i % COLS;
-                const e = ELEV[r][c];
-                const lon = LONS[c];
-
-                pos.setY(i, calcHeight(e));
-
-                const col = getElevationColor(e, lon);
-                colors[i * 3] = col.r;
-                colors[i * 3 + 1] = col.g;
-                colors[i * 3 + 2] = col.b;
+                pos.setY(i, calcHeight(ELEVF[i]));
             }}
-
-            geom.setAttribute("color", new THREE.BufferAttribute(colors, 3));
             geom.computeVertexNormals();
 
+            buildMapLayers(renderer.capabilities.maxTextureSize);
+
             const mat = new THREE.MeshStandardMaterial({{
-                vertexColors: true,
-                roughness: 0.80,
-                metalness: 0.06,
+                map: mapTexture,
+                roughness: 0.86,
+                metalness: 0.02,
                 flatShading: false
             }});
 
@@ -1698,53 +2022,44 @@ html_content = f"""<!DOCTYPE html>
                 const pinGroup = new THREE.Group();
                 pinGroup.position.set(worldPos.x, worldPos.y, worldPos.z);
 
-                let pinColor = 0xf59e0b;
-                let badgeClass = "borough";
-                let tagText = "BOROUGH";
-                let tagClass = "bor";
-                let priority = 2; // Priority for collision resolution: 1 = highest
-
-                if (feat.type === "borough") {{
-                    pinColor = 0xf59e0b;
-                    badgeClass = "borough";
-                    tagText = "BOROUGH";
-                    tagClass = "bor";
-                    priority = 2;
-                }} else if (feat.type === "village") {{
-                    pinColor = 0x38bdf8;
-                    badgeClass = "village";
-                    tagText = "VILLAGE";
-                    tagClass = "vil";
-                    priority = 3;
-                }} else if (feat.type === "mountain") {{
-                    pinColor = feat.name.includes("Mahantango") ? 0xef4444 : 0xf97316;
-                    badgeClass = feat.name.includes("Mahantango") ? "mountain-north" : "mountain";
-                    tagText = "RIDGE";
-                    tagClass = "geo";
-                    priority = 1;
-                }} else if (feat.type === "river" || feat.type === "valley") {{
-                    pinColor = 0x06b6d4;
-                    badgeClass = feat.type === "river" ? "river" : "valley";
-                    tagText = feat.type === "river" ? "GAP" : "VALLEY";
-                    tagClass = "geo";
-                    priority = 1;
+                // [pin colour, label class, tag text, tag class, priority (1 = wins collisions)]
+                const STYLE = {{
+                    borough:  [0xf59e0b, "borough", "BOROUGH", "bor", 2],
+                    village:  [0x38bdf8, "village", "VILLAGE", "vil", 3],
+                    hamlet:   [0x94a3b8, "hamlet", "", "ham", 6],
+                    mountain: [0xf97316, "mountain", "RIDGE", "geo", 2],
+                    peak:     [0xfb923c, "peak", "PEAK", "geo", 4],
+                    gap:      [0x06b6d4, "valley", "GAP", "geo", 4],
+                    valley:   [0x06b6d4, "valley", "VALLEY", "geo", 1],
+                    river:    [0x0284c7, "river", "RIVER", "wat", 1],
+                    stream:   [0x22d3ee, "stream", "CREEK", "wat", 5],
+                    park:     [0x84cc16, "park", "PUBLIC LAND", "cul", 5],
+                    landmark: [0x84cc16, "landmark", "LANDMARK", "cul", 5]
+                }};
+                let [pinColor, badgeClass, tagText, tagClass, priority] = STYLE[feat.type] || STYLE.village;
+                if (feat.category === "geomorphic") priority = 1;
+                else if (feat.type === "mountain" && !/Mountain$/.test(feat.name)) priority = 4; // minor "... Ridge"
+                if (feat.type === "mountain" && feat.name.includes("Mahantango")) {{
+                    pinColor = 0xef4444;
+                    badgeClass = "mountain-north";
                 }}
+                if (feat.type === "river" && feat.category === "geomorphic" && /Gap/.test(feat.name)) tagText = "GAP";
 
-                const needleH = feat.type === "borough" ? 1.8 : 1.3;
-                const pinGeom = new THREE.CylinderGeometry(0.08, 0.08, needleH, 8);
+                const needleH = feat.type === "borough" ? 1.5 : feat.type === "hamlet" ? 0.55 : 1.05;
+                const pinGeom = new THREE.CylinderGeometry(0.06, 0.06, needleH, 6);
                 pinGeom.translate(0, needleH * 0.5, 0);
                 const pinMat = new THREE.MeshBasicMaterial({{ color: pinColor }});
                 const pinMesh = new THREE.Mesh(pinGeom, pinMat);
                 pinGroup.add(pinMesh);
 
-                const orbRadius = feat.type === "borough" ? 0.38 : 0.26;
-                const orbGeom = new THREE.SphereGeometry(orbRadius, 16, 16);
+                const orbRadius = feat.type === "borough" ? 0.3 : feat.type === "hamlet" ? 0.12 : 0.2;
+                const orbGeom = new THREE.SphereGeometry(orbRadius, 12, 12);
                 const orbMat = new THREE.MeshBasicMaterial({{ color: feat.type === "borough" ? 0xffffff : 0xffffff }});
                 const orbMesh = new THREE.Mesh(orbGeom, orbMat);
                 orbMesh.position.set(0, needleH, 0);
                 pinGroup.add(orbMesh);
 
-                const discGeom = new THREE.RingGeometry(0.12, 0.45, 16);
+                const discGeom = new THREE.RingGeometry(0.08, feat.type === "hamlet" ? 0.18 : 0.32, 16);
                 discGeom.rotateX(-Math.PI / 2);
                 const discMat = new THREE.MeshBasicMaterial({{ color: pinColor, side: THREE.DoubleSide, transparent: true, opacity: 0.6 }});
                 const discMesh = new THREE.Mesh(discGeom, discMat);
@@ -1755,7 +2070,13 @@ html_content = f"""<!DOCTYPE html>
 
                 const el = document.createElement("div");
                 el.className = "poi-label " + badgeClass;
-                el.innerHTML = "<strong>" + feat.name + "</strong><span class=\\"tag-pill " + tagClass + "\\">" + tagText + "</span><br><span style=\\"font-size:0.65rem;opacity:0.85;font-family:monospace;\\">" + feat.elev_ft + " ft AMSL</span>";
+                if (feat.type === "hamlet") {{
+                    el.innerHTML = feat.name;
+                }} else {{
+                    const sub = (feat.type === "stream" || feat.type === "river" || feat.type === "park") ? "" :
+                        "<br><span style=\\"font-size:0.65rem;opacity:0.85;font-family:monospace;\\">" + feat.elev_ft.toLocaleString() + " ft AMSL</span>";
+                    el.innerHTML = "<strong>" + feat.name + "</strong><span class=\\"tag-pill " + tagClass + "\\">" + tagText + "</span>" + sub;
+                }}
 
                 el.addEventListener("click", (e) => {{
                     e.stopPropagation();
@@ -1773,7 +2094,11 @@ html_content = f"""<!DOCTYPE html>
                     needleH: needleH,
                     domElement: el,
                     priority: priority,
-                    isMajor: (feat.type === "borough" || feat.type === "mountain" || feat.type === "river" || feat.type === "valley"),
+                    isMajor: (feat.type === "borough" || feat.type === "mountain" || feat.type === "valley" ||
+                              (feat.type === "river") || feat.category === "geomorphic"),
+                    isHamlet: feat.type === "hamlet",
+                    labelW: 0,
+                    labelH: 0,
                     screenX: 0,
                     screenY: 0
                 }});
@@ -1787,17 +2112,16 @@ html_content = f"""<!DOCTYPE html>
             }});
 
             pois.forEach(p => {{
-                if (mode === "off") {{
-                    p.pinMesh.visible = false;
-                    p.domElement.style.display = "none";
-                }} else if (mode === "major") {{
-                    p.pinMesh.visible = p.isMajor;
-                    p.domElement.style.display = p.isMajor ? "block" : "none";
-                }} else {{
-                    p.pinMesh.visible = true;
-                    p.domElement.style.display = "block";
-                }}
+                const show = mode === "off" ? false : mode === "major" ? p.isMajor : (!p.isHamlet || layers.hamlets);
+                p.pinMesh.visible = show;
+                p.domElement.style.display = show ? "block" : "none";
             }});
+        }}
+
+        function isPoiEnabled(p) {{
+            if (labelFilter === "off") return false;
+            if (labelFilter === "major") return p.isMajor;
+            return !p.isHamlet || layers.hamlets;
         }}
 
         function openFeatureModal(feat) {{
@@ -1805,29 +2129,29 @@ html_content = f"""<!DOCTYPE html>
             document.getElementById("modal-name").firstChild.textContent = feat.name + " ";
             const badge = document.getElementById("modal-type-badge");
             badge.textContent = feat.type.toUpperCase();
-            badge.className = "tag-pill " + (feat.type === "borough" ? "bor" : feat.type === "village" ? "vil" : "geo");
-            document.getElementById("modal-elev").textContent = "Elevation: " + feat.elev_ft + " ft AMSL (" + Math.round(feat.elev_ft * 0.3048) + " m)";
+            badge.className = "tag-pill " + ({{ borough: "bor", village: "vil", hamlet: "ham", stream: "wat", river: "wat", park: "cul", landmark: "cul" }}[feat.type] || "geo");
+            document.getElementById("modal-elev").textContent = "Elevation: " + feat.elev_ft.toLocaleString() + " ft AMSL (" + Math.round(feat.elev_ft * 0.3048) + " m)";
+            const placeLine = [feat.muni, feat.county].filter(Boolean).join(", ");
+            document.getElementById("modal-place").textContent = placeLine;
+            document.getElementById("modal-place").style.display = placeLine ? "block" : "none";
             document.getElementById("modal-desc").textContent = feat.desc + " [Coordinates: " + feat.lat.toFixed(4) + "°N, " + Math.abs(feat.lon).toFixed(4) + "°W]";
             document.getElementById("feature-modal").style.display = "block";
         }}
 
         function flyToFeature(feat) {{
             const worldPos = latLonToWorld(feat.lat, feat.lon, feat.elev_ft);
-            const targetPos = new THREE.Vector3(worldPos.x, worldPos.y + 0.5, worldPos.z);
-            const camPos = new THREE.Vector3(worldPos.x - 12, worldPos.y + 7, worldPos.z + 14);
-            animateCameraTo(camPos, targetPos);
+            const v = viewFrom(feat.lat, feat.lon, feat.type === "hamlet" ? 9 : 15, 200, 32);
+            animateCameraTo(v.cam, v.target);
         }}
 
-        function flyToCoords(lon, lat, lookOffset, animated = true) {{
-            const targetPos = latLonToWorld(lat, lon, 600);
-            const camPos = targetPos.clone().add(new THREE.Vector3(lookOffset.x, 15, lookOffset.y));
-            if (animated) {{
-                animateCameraTo(camPos, targetPos);
-            }} else {{
-                camera.position.copy(camPos);
-                controls.target.copy(targetPos);
-                controls.update();
-            }}
+        // Camera placed `dist` world units from a lat/lon target, on compass bearing `bearingDeg`
+        // (direction from target to camera, 0 = north), `pitchDeg` above the horizon.
+        function viewFrom(lat, lon, dist, bearingDeg, pitchDeg) {{
+            const t = latLonToWorld(lat, lon, sampleElev(lat, lon));
+            const b = bearingDeg * Math.PI / 180, p = pitchDeg * Math.PI / 180;
+            const h = Math.cos(p) * dist;
+            const cam = new THREE.Vector3(t.x + Math.sin(b) * h, t.y + Math.sin(p) * dist, t.z - Math.cos(b) * h);
+            return {{ cam, target: t }};
         }}
 
         function updatePOIScreens() {{
@@ -1835,11 +2159,21 @@ html_content = f"""<!DOCTYPE html>
 
             const tempV = new THREE.Vector3();
             const visiblePois = [];
+            const hamletRange2 = 30 * 30;
 
             pois.forEach(p => {{
-                if (labelFilter === "major" && !p.isMajor) {{
+                if (!isPoiEnabled(p)) {{
                     p.domElement.style.display = "none";
                     return;
+                }}
+                if (p.isHamlet) {{
+                    const dx = camera.position.x - p.worldX, dz = camera.position.z - p.worldZ, dy = camera.position.y - p.currentWorldY;
+                    const near = dx * dx + dy * dy + dz * dz < hamletRange2;
+                    p.pinMesh.visible = near;
+                    if (!near) {{
+                        p.domElement.style.display = "none";
+                        return;
+                    }}
                 }}
 
                 tempV.set(p.worldX, p.currentWorldY + p.needleH + 0.35, p.worldZ);
@@ -1857,7 +2191,7 @@ html_content = f"""<!DOCTYPE html>
             }});
 
             // Smart Screen-space Collision Avoidance
-            visiblePois.sort((a, b) => a.priority - b.priority);
+            visiblePois.sort((a, b) => (a.priority - b.priority) || (a.camDist - b.camDist));
 
             const isSmallScreen = window.innerWidth <= 768;
             const boxW = isSmallScreen ? 84 : 110;
@@ -1865,8 +2199,12 @@ html_content = f"""<!DOCTYPE html>
 
             const placedBoxes = [];
             visiblePois.forEach(p => {{
-                const labelW = p.domElement.offsetWidth || boxW;
-                const labelH = p.domElement.offsetHeight || boxH;
+                if (!p.labelW && p.domElement.style.display !== "none") {{
+                    p.labelW = p.domElement.offsetWidth;
+                    p.labelH = p.domElement.offsetHeight;
+                }}
+                const labelW = p.labelW || boxW;
+                const labelH = p.labelH || boxH;
                 const halfW = labelW * 0.5;
                 const clampedX = Math.max(halfW + 4, Math.min(window.innerWidth - halfW - 4, p.screenX));
                 const clampedY = Math.max(labelH + 4, Math.min(window.innerHeight - 4, p.screenY));
@@ -1884,7 +2222,7 @@ html_content = f"""<!DOCTYPE html>
                     }}
                 }}
 
-                if (collides && !p.isMajor) {{
+                if (collides && p.priority > 1) {{
                     p.domElement.style.display = "none";
                 }} else {{
                     p.domElement.style.display = "block";
@@ -1900,42 +2238,26 @@ html_content = f"""<!DOCTYPE html>
             document.getElementById("tour-btn").classList.remove("active");
             document.getElementById("tour-btn").textContent = "Tour Orbit";
 
-            ["valley", "central", "lykens", "gap", "mahantango", "regional", "topdown"].forEach(p => {{
+            const PRESETS = {{
+                // [lat, lon, distance, bearing from target to camera, pitch]
+                valley:     [40.590, -76.790, 40, 252, 17],   // down Lykens Valley looking ENE
+                central:    [40.590, -76.810, 22, 190, 32],   // Berrysburg / Elizabethville
+                lykens:     [40.580, -76.650, 22, 205, 30],   // Lykens, Wiconisco, Williamstown, Tower City
+                gap:        [40.545, -76.960, 20, 262, 22],   // Millersburg / Liverpool river gap
+                mahantango: [40.650, -76.790, 24, 345, 30],   // Pillow, Klingerstown, Dalmatia
+                south:      [40.465, -76.920, 24, 225, 26],   // Halifax, Peters & Berry Mtn gaps
+                confluence: [40.410, -77.010, 18, 240, 30],   // Juniata mouth, Duncannon, Clarks Ferry
+                regional:   [40.575, -76.770, 112, 195, 44],
+                topdown:    [40.575, -76.770, 118, 180, 89.5]
+            }};
+            Object.keys(PRESETS).forEach(p => {{
                 const el = document.getElementById("btn-" + p);
                 if (el) el.classList.toggle("active", p === preset);
             }});
 
-            let camPos, targetPos;
-            switch(preset) {{
-                case "valley":
-                    camPos = new THREE.Vector3(-42, 13, 2);
-                    targetPos = new THREE.Vector3(12, 1.5, -2);
-                    break;
-                case "central":
-                    camPos = new THREE.Vector3(2, 16, 26);
-                    targetPos = new THREE.Vector3(0, 1.8, 2);
-                    break;
-                case "lykens":
-                    camPos = new THREE.Vector3(34, 18, 22);
-                    targetPos = new THREE.Vector3(26, 2.2, 4);
-                    break;
-                case "gap":
-                    camPos = new THREE.Vector3(-66, 12, 3);
-                    targetPos = new THREE.Vector3(-24, 1.0, 0);
-                    break;
-                case "mahantango":
-                    camPos = new THREE.Vector3(6, 16, -34);
-                    targetPos = new THREE.Vector3(2, 2.0, -14);
-                    break;
-                case "regional":
-                    camPos = new THREE.Vector3(-8, 48, 54);
-                    targetPos = new THREE.Vector3(0, 1.0, 0);
-                    break;
-                case "topdown":
-                    camPos = new THREE.Vector3(0, 96, 0.01);
-                    targetPos = new THREE.Vector3(0, 0, 0);
-                    break;
-            }}
+            const cfg = PRESETS[preset] || PRESETS.valley;
+            const v = viewFrom(cfg[0], cfg[1], cfg[2], cfg[3], cfg[4]);
+            const camPos = v.cam, targetPos = v.target;
 
             if (animated) {{
                 animateCameraTo(camPos, targetPos);
@@ -2271,16 +2593,32 @@ html_content = f"""<!DOCTYPE html>
                 const u = pt.x / WORLD_W + 0.5;
                 const v = pt.z / WORLD_H + 0.5;
                 if (u >= 0 && u <= 1 && v >= 0 && v <= 1) {{
-                    const c = Math.min(COLS - 1, Math.max(0, Math.round(u * (COLS - 1))));
-                    const r = Math.min(ROWS - 1, Math.max(0, Math.round(v * (ROWS - 1))));
-                    const elev = ELEV[r][c];
-                    const lat = LATS[r];
-                    const lon = LONS[c];
+                    const elev = sampleGrid(v * (ROWS - 1), u * (COLS - 1));
+                    const lat = B.lat_max - v * (B.lat_max - B.lat_min);
+                    const lon = B.lon_min + u * (B.lon_max - B.lon_min);
+
+                    // nearest settlement, distance + compass direction from it
+                    let best = null, bestD = Infinity;
+                    const kx = SIZE_KM[0] / (B.lon_max - B.lon_min), ky = SIZE_KM[1] / (B.lat_max - B.lat_min);
+                    for (const f of TERRAIN_DATA.features) {{
+                        if (f.category !== "settlement") continue;
+                        const dx = (lon - f.lon) * kx, dy = (lat - f.lat) * ky;
+                        const d = dx * dx + dy * dy;
+                        if (d < bestD) {{ bestD = d; best = {{ f, dx, dy }}; }}
+                    }}
+                    let near = "";
+                    if (best) {{
+                        const mi = Math.sqrt(bestD) * 0.621371;
+                        const dirs = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+                        const dir = dirs[Math.round(((Math.atan2(best.dx, best.dy) * 180 / Math.PI) + 360) % 360 / 45) % 8];
+                        near = mi < 0.25 ? "In " + best.f.name : mi.toFixed(1) + " mi " + dir + " of " + best.f.name;
+                    }}
 
                     probeCard.style.display = "block";
                     probeCard.style.opacity = "1";
                     document.getElementById("probe-val").textContent = elev.toFixed(0) + " ft (" + (elev * 0.3048).toFixed(0) + " m)";
                     document.getElementById("probe-sub").textContent = "Lat: " + lat.toFixed(4) + "° N | Lon: " + Math.abs(lon).toFixed(4) + "° W";
+                    document.getElementById("probe-near").textContent = near;
 
                     if (probeTimer) clearTimeout(probeTimer);
                     probeTimer = setTimeout(() => {{
@@ -2317,10 +2655,10 @@ html_content = f"""<!DOCTYPE html>
                 controls.update();
             }} else if (isTouring) {{
                 tourAngle += 0.0035;
-                const orbitR = 64;
+                const orbitR = 78;
                 camera.position.x = controls.target.x + Math.cos(tourAngle) * orbitR;
                 camera.position.z = controls.target.z + Math.sin(tourAngle) * orbitR;
-                camera.position.y = 28 + Math.sin(tourAngle * 2) * 5;
+                camera.position.y = 30 + Math.sin(tourAngle * 2) * 6;
                 controls.update();
             }} else {{
                 controls.update();

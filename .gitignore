@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 .system_generated/
+cache/
+v1_backup/
