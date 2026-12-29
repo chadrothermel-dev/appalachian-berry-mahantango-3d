@@ -2044,20 +2044,30 @@
             if (layers.contours) ctx.drawImage(contourLayer, 0, 0);
 
             if (layers.water) {
-                // Subtle dark muddy/shaded bank casing beneath water polygons & rivers
-                ctx.lineWidth = 2.6 * k;
-                ctx.strokeStyle = "rgba(22, 42, 48, 0.52)";
+                // True-to-scale water polygons (Susquehanna, Juniata, reservoirs, lakes):
+                // fill only with no expanding outer casing so river islands stay crisp & accurate.
                 ctx.fillStyle = "#1f5575";
                 OVL.water.forEach(w => {
                     ctx.beginPath();
                     w.rings.forEach(r => tracePath(ctx, r, true));
-                    ctx.stroke();
                     ctx.fill("evenodd");
                 });
-                strokeAll(ctx, OVL.streams.filter(s => s.k === "river"), 6.2 * k, "rgba(20, 40, 48, 0.50)");
-                strokeAll(ctx, OVL.streams.filter(s => s.k === "river"), 4.6 * k, "#235d80");
-                strokeAll(ctx, OVL.streams.filter(s => !s.n), 1.4 * k, "rgba(49, 108, 138, 0.68)");
-                strokeAll(ctx, OVL.streams.filter(s => s.n && s.k !== "river"), 2.4 * k, "#2f7396");
+                // True-scale centerline widths at 4096px (~14.45 m/px; 59.19 km wide):
+                // - Susquehanna / Juniata River centerlines omitted (covered accurately by OVL.water polygons)
+                // - Wide creek/river reaches (~25-35 m): 2.0 px (~29 m), no bloated casing
+                // - Named smaller creeks & runs (~10-18 m): 1.05 px (~15 m)
+                // - Defunct canals (~10-12 m): 0.8 px (~11.5 m), muted
+                // - Unnamed tributaries / headwaters (~2-6 m): 0.55 px (~8 m) hairline AA
+                const isPolyRiver = s => s.k === "river" && /River$/.test(s.n || "");
+                const creekRivers = OVL.streams.filter(s => s.k === "river" && !isPolyRiver(s));
+                const namedStreams = OVL.streams.filter(s => s.n && s.k === "stream");
+                const canals = OVL.streams.filter(s => s.k === "canal");
+                const minorStreams = OVL.streams.filter(s => !s.n && s.k !== "canal");
+
+                strokeAll(ctx, minorStreams, 0.55 * k, "rgba(49, 108, 138, 0.44)");
+                strokeAll(ctx, canals, 0.8 * k, "rgba(54, 102, 122, 0.52)");
+                strokeAll(ctx, namedStreams, 1.05 * k, "rgba(47, 115, 150, 0.85)");
+                strokeAll(ctx, creekRivers, 2.0 * k, "#235d80");
             }
 
             if (layers.bounds) {
@@ -2094,14 +2104,18 @@
                 roughCtx.lineJoin = "round";
                 roughCtx.lineCap = "round";
                 if (layers.water) {
+                    const isPolyRiver = s => s.k === "river" && /River$/.test(s.n || "");
+                    const creekRivers = OVL.streams.filter(s => s.k === "river" && !isPolyRiver(s));
+                    const namedStreams = OVL.streams.filter(s => s.n && s.k === "stream");
+
                     roughCtx.fillStyle = "rgb(42,42,42)"; // ~0.16 glossy water
                     OVL.water.forEach(w => {
                         roughCtx.beginPath();
                         w.rings.forEach(r => tracePathScaled(roughCtx, r, true, rw, rh));
                         roughCtx.fill("evenodd");
                     });
-                    strokeAllScaled(roughCtx, OVL.streams.filter(s => s.k === "river"), 5.0 * rk, "rgb(42,42,42)", null, rw, rh);
-                    strokeAllScaled(roughCtx, OVL.streams.filter(s => s.n && s.k !== "river"), 2.8 * rk, "rgb(52,52,52)", null, rw, rh);
+                    strokeAllScaled(roughCtx, creekRivers, 2.0 * rk, "rgb(46,46,46)", null, rw, rh);
+                    strokeAllScaled(roughCtx, namedStreams, 1.05 * rk, "rgb(56,56,56)", null, rw, rh);
                 }
                 if (roughTexture) roughTexture.needsUpdate = true;
             }
