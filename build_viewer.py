@@ -19,6 +19,7 @@ html_content = f"""<!DOCTYPE html>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f172a'/%3E%3Cpath d='M4 24 L12 10 L17 17 L21 12 L28 24 Z' fill='%2355734d' stroke='%23b5aa98' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E">
     <title>Appalachian 3D Topographical Explorer: Berry &amp; Mahantango Mountains, Lykens Valley</title>
     <style>
         * {{ box-sizing: border-box; margin: 0; padding: 0; }}
@@ -70,13 +71,13 @@ html_content = f"""<!DOCTYPE html>
             z-index: 10;
         }}
         .title-badge {{
-            background: rgba(15, 23, 42, 0.94);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(14, 21, 30, 0.80);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.22);
             padding: 14px 20px;
             border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.65);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
             pointer-events: auto;
             max-width: 580px;
         }}
@@ -117,14 +118,14 @@ html_content = f"""<!DOCTYPE html>
             position: absolute;
             bottom: max(20px, var(--sab));
             left: max(20px, var(--sal));
-            background: rgba(15, 23, 42, 0.94);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(14, 21, 30, 0.80);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.22);
             border-radius: 12px;
             padding: 16px;
             width: 320px;
-            box-shadow: 0 12px 32px rgba(0,0,0,0.7);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
             z-index: 10;
             max-height: calc(100vh - 170px);
             overflow-y: auto;
@@ -244,14 +245,14 @@ html_content = f"""<!DOCTYPE html>
             position: absolute;
             top: max(20px, var(--sat));
             right: max(20px, var(--sar));
-            background: rgba(15, 23, 42, 0.94);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(14, 21, 30, 0.80);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.22);
             border-radius: 12px;
             padding: 12px 16px;
             width: 280px;
-            box-shadow: 0 12px 32px rgba(0,0,0,0.7);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
             z-index: 10;
             touch-action: pan-y;
             -webkit-overflow-scrolling: touch;
@@ -290,14 +291,14 @@ html_content = f"""<!DOCTYPE html>
             position: absolute;
             bottom: max(20px, var(--sab));
             right: max(20px, var(--sar));
-            background: rgba(15, 23, 42, 0.94);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(14, 21, 30, 0.80);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.22);
             border-radius: 12px;
             padding: 12px 16px;
             width: 280px;
-            box-shadow: 0 12px 32px rgba(0,0,0,0.7);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
             z-index: 10;
         }}
         .legend-title {{
@@ -317,11 +318,27 @@ html_content = f"""<!DOCTYPE html>
             margin-bottom: 5px;
         }}
         .legend-ticks {{
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.65rem;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 4px;
+            font-size: 0.62rem;
             color: #94a3b8;
-            font-family: monospace;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            line-height: 1.25;
+        }}
+        .legend-ticks span {{
+            white-space: nowrap;
+        }}
+        .legend-ticks span:nth-child(2),
+        .legend-ticks span:nth-child(3) {{
+            text-align: center;
+        }}
+        .legend-ticks span:last-child {{
+            text-align: right;
+        }}
+        .legend-ticks small {{
+            opacity: 0.72;
+            font-size: 0.56rem;
         }}
 
         #feature-modal {{
@@ -329,15 +346,15 @@ html_content = f"""<!DOCTYPE html>
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            background: rgba(15, 23, 42, 0.96);
+            background: rgba(14, 21, 30, 0.92);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
-            border: 1px solid #38bdf8;
+            border: 1px solid rgba(125, 211, 252, 0.42);
             border-radius: 14px;
             padding: 18px 22px;
             width: 380px;
             max-width: 90vw;
-            box-shadow: 0 20px 45px rgba(0,0,0,0.85);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
             z-index: 120;
             display: none;
         }}
@@ -374,16 +391,16 @@ html_content = f"""<!DOCTYPE html>
             top: max(20px, var(--sat));
             left: 50%;
             transform: translateX(-50%);
-            background: rgba(15, 23, 42, 0.95);
+            background: rgba(14, 21, 30, 0.80);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(56, 189, 248, 0.6);
+            border: 1px solid rgba(148, 163, 184, 0.28);
             border-radius: 10px;
             padding: 8px 16px;
             min-width: 240px;
             display: none;
             z-index: 15;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.7);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
             text-align: center;
             pointer-events: none;
             transition: opacity 0.25s ease;
@@ -421,59 +438,114 @@ html_content = f"""<!DOCTYPE html>
         }}
 
         .poi-label {{
+            --poi-accent: #94a3b8;
             position: absolute;
-            transform: translate(-50%, -100%);
-            padding: 4px 8px;
-            background: rgba(15, 23, 42, 0.94);
-            border: 1px solid #38bdf8;
-            color: #fff;
-            font-size: 0.72rem;
+            transform: translate(-50%, -100%) scale(var(--poi-scale, 1));
+            transform-origin: center bottom;
+            padding: 3px 7px;
+            background: rgba(14, 21, 30, 0.72);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(148, 163, 184, 0.26);
+            color: rgba(241, 245, 249, 0.96);
+            font-size: 0.69rem;
             font-weight: 600;
+            letter-spacing: 0.01em;
+            line-height: 1.25;
             border-radius: 6px;
             pointer-events: auto;
             white-space: nowrap;
-            box-shadow: 0 4px 14px rgba(0,0,0,0.65);
-            transition: opacity 0.15s, transform 0.15s;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.34);
+            transition: opacity 0.16s ease, transform 0.16s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
             cursor: pointer;
             touch-action: manipulation;
         }}
-        .poi-label:hover {{
+        .poi-label:hover,
+        .poi-label.selected {{
+            background: rgba(14, 21, 30, 0.94);
+            border-color: var(--poi-accent);
+            color: #ffffff;
+            opacity: 1 !important;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
             transform: translate(-50%, -105%) scale(1.06);
             z-index: 100 !important;
         }}
+        .poi-head {{
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }}
+        .poi-dot {{
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--poi-accent);
+            flex: none;
+            box-shadow: 0 0 0 1px rgba(14, 21, 30, 0.45);
+        }}
+        .poi-tag {{
+            font-size: 0.50rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: rgba(203, 213, 225, 0.72);
+            padding-left: 4px;
+            margin-left: 2px;
+            border-left: 1px solid rgba(148, 163, 184, 0.24);
+        }}
+        .poi-elev {{
+            display: block;
+            font-size: 0.58rem;
+            font-weight: 500;
+            color: rgba(203, 213, 225, 0.68);
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            margin-top: 1px;
+            padding-left: 10px;
+        }}
         .poi-label.borough {{
-            border-color: #f59e0b;
-            color: #fef3c7;
+            --poi-accent: #e5a94e;
+            border-color: rgba(229, 169, 78, 0.34);
+            color: #f8f1e3;
         }}
         .poi-label.village {{
-            border-color: #38bdf8;
-            color: #e0f2fe;
+            --poi-accent: #6cb8de;
+            border-color: rgba(108, 184, 222, 0.28);
+            color: #e6f2f9;
         }}
         .poi-label.mountain {{
-            border-color: #f97316;
-            color: #fed7aa;
+            --poi-accent: #d98254;
+            border-color: rgba(217, 130, 84, 0.30);
+            color: #f7ece4;
         }}
         .poi-label.mountain-north {{
-            border-color: #ef4444;
-            color: #fca5a5;
+            --poi-accent: #d66f6f;
+            border-color: rgba(214, 111, 111, 0.32);
+            color: #f8e9e9;
         }}
         .poi-label.valley {{
-            border-color: #06b6d4;
-            color: #a5f3fc;
+            --poi-accent: #5db8c4;
+            border-color: rgba(93, 184, 196, 0.30);
+            color: #e4f4f6;
         }}
         .poi-label.river {{
-            border-color: #0284c7;
-            color: #bae6fd;
+            --poi-accent: #5ca4d4;
+            border-color: rgba(92, 164, 212, 0.30);
+            color: #e3f0f9;
         }}
         .poi-label::after {{
             content: "";
             position: absolute;
-            bottom: -5px;
+            bottom: -4px;
             left: 50%;
             transform: translateX(-50%);
-            border-width: 5px 5px 0;
+            border-width: 4px 4px 0;
             border-style: solid;
-            border-color: rgba(15, 23, 42, 0.94) transparent transparent;
+            border-color: rgba(14, 21, 30, 0.72) transparent transparent;
+            transition: border-top-color 0.16s ease;
+        }}
+        .poi-label:hover::after,
+        .poi-label.selected::after {{
+            border-top-color: rgba(14, 21, 30, 0.94);
         }}
         .tag-pill {{
             font-size: 0.58rem;
@@ -491,22 +563,39 @@ html_content = f"""<!DOCTYPE html>
         .tag-pill.ham {{ background: #334155; color: #e2e8f0; }}
 
         .poi-label.hamlet {{
-            border-color: #64748b;
-            color: #cbd5e1;
+            --poi-accent: #94a3b8;
+            border-color: rgba(148, 163, 184, 0.22);
+            color: rgba(226, 232, 240, 0.88);
             padding: 2px 6px;
-            font-size: 0.64rem;
+            font-size: 0.62rem;
             font-weight: 500;
-            background: rgba(15, 23, 42, 0.82);
+            background: rgba(14, 21, 30, 0.58);
         }}
-        .poi-label.peak {{ border-color: #fb923c; color: #ffedd5; }}
+        .poi-label.peak {{
+            --poi-accent: #df9562;
+            border-color: rgba(223, 149, 98, 0.28);
+            color: #f6ede6;
+        }}
         .poi-label.stream {{
-            border-color: #22d3ee;
-            color: #cffafe;
+            --poi-accent: #66bed0;
+            border-color: rgba(102, 190, 208, 0.28);
+            color: #e0f2f6;
             font-style: italic;
-            background: rgba(8, 47, 73, 0.88);
+            background: rgba(12, 27, 38, 0.66);
         }}
-        .poi-label.park, .poi-label.landmark {{ border-color: #84cc16; color: #ecfccb; }}
-        .poi-label.gateway {{ border-color: #a78bfa; color: #ede9fe; }}
+        .poi-label.stream::after {{
+            border-top-color: rgba(12, 27, 38, 0.66);
+        }}
+        .poi-label.park, .poi-label.landmark {{
+            --poi-accent: #95b864;
+            border-color: rgba(149, 184, 100, 0.28);
+            color: #eef4e5;
+        }}
+        .poi-label.gateway {{
+            --poi-accent: #a796de;
+            border-color: rgba(167, 150, 222, 0.28);
+            color: #efecfa;
+        }}
 
         .layer-key {{
             display: grid;
@@ -597,18 +686,19 @@ html_content = f"""<!DOCTYPE html>
             display: flex;
             align-items: center;
             gap: 9px;
-            background: rgba(15, 23, 42, 0.92);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(56, 189, 248, 0.45);
-            color: #f8fafc;
-            padding: 10px 18px;
-            min-height: 44px;
-            border-radius: 24px;
+            background: rgba(14, 21, 30, 0.76);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.26);
+            color: #f1f5f9;
+            padding: 9px 16px;
+            min-height: 42px;
+            border-radius: 22px;
             cursor: pointer;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.65), 0 0 16px rgba(56, 189, 248, 0.25);
-            font-size: 0.8rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+            font-size: 0.78rem;
             font-weight: 600;
+            letter-spacing: 0.01em;
             opacity: 0;
             transform: translateY(12px) scale(0.92);
             pointer-events: none;
@@ -619,9 +709,9 @@ html_content = f"""<!DOCTYPE html>
                         background 0.15s, border-color 0.15s, box-shadow 0.15s, visibility 0.3s;
         }}
         #floating-hud-toggle:hover {{
-            background: rgba(30, 41, 59, 0.98);
-            border-color: #38bdf8;
-            box-shadow: 0 12px 30px rgba(0,0,0,0.75), 0 0 24px rgba(56, 189, 248, 0.45);
+            background: rgba(20, 30, 44, 0.92);
+            border-color: rgba(125, 211, 252, 0.48);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.50);
             transform: translateY(-2px) scale(1.02);
         }}
         body.hud-hidden #floating-hud-toggle {{
@@ -631,21 +721,21 @@ html_content = f"""<!DOCTYPE html>
             visibility: visible;
         }}
         #floating-hud-toggle svg {{
-            color: #38bdf8;
+            color: #7dd3fc;
             transition: transform 0.4s ease;
         }}
         #floating-hud-toggle:hover svg {{
             transform: rotate(45deg);
         }}
         .hud-badge-key {{
-            background: rgba(56, 189, 248, 0.2);
-            color: #38bdf8;
-            font-size: 0.65rem;
-            font-weight: 700;
+            background: rgba(148, 163, 184, 0.14);
+            color: rgba(203, 213, 225, 0.88);
+            font-size: 0.62rem;
+            font-weight: 600;
             padding: 2px 6px;
             border-radius: 4px;
-            border: 1px solid rgba(56, 189, 248, 0.4);
-            font-family: monospace;
+            border: 1px solid rgba(148, 163, 184, 0.24);
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
         }}
 
         /* Panel Top-Bar & Pin Controls */
@@ -1056,16 +1146,26 @@ html_content = f"""<!DOCTYPE html>
 
             /* Mobile POI Labels */
             .poi-label {{
-                font-size: 0.62rem;
-                padding: 3px 6px;
+                font-size: 0.60rem;
+                padding: 2px 5px;
                 border-radius: 5px;
                 touch-action: manipulation;
             }}
             .poi-label strong {{
-                font-size: 0.65rem;
+                font-size: 0.62rem;
             }}
-            .poi-label span {{
-                font-size: 0.58rem !important;
+            .poi-elev {{
+                font-size: 0.54rem;
+                padding-left: 8px;
+            }}
+            .poi-tag {{
+                font-size: 0.46rem;
+                padding-left: 3px;
+                margin-left: 1px;
+            }}
+            .poi-dot {{
+                width: 4px;
+                height: 4px;
             }}
             .tag-pill {{
                 font-size: 0.50rem;
@@ -1395,6 +1495,13 @@ html_content = f"""<!DOCTYPE html>
 
         const layers = {{ roads: true, water: true, contours: true, rail: true, bounds: true, hamlets: true }};
         let mapCanvas, mapCtx, mapTexture, baseLayer, contourLayer;
+        let roughCanvas, roughCtx, roughTexture, bumpCanvas, bumpCtx, bumpTexture;
+        let skyDome, skyUniforms;
+
+        const SKY_ZENITH = new THREE.Color(0x0e1d35);
+        const SKY_MID = new THREE.Color(0x284768);
+        const SKY_HORIZON = new THREE.Color(0x7c97b0);
+        const SKY_BOTTOM = new THREE.Color(0x283546);
 
         let isCamTransitioning = false;
         let camStartPos = new THREE.Vector3();
@@ -1403,22 +1510,83 @@ html_content = f"""<!DOCTYPE html>
         let targetEndPos = new THREE.Vector3();
         let camTransitionProgress = 0;
 
+        function buildSkyDome() {{
+            skyUniforms = {{
+                topColor:     {{ value: SKY_ZENITH.clone() }},
+                midColor:     {{ value: SKY_MID.clone() }},
+                horizonColor: {{ value: SKY_HORIZON.clone() }},
+                bottomColor:  {{ value: SKY_BOTTOM.clone() }},
+                sunDir:       {{ value: new THREE.Vector3(-0.7, 0.42, -0.58).normalize() }},
+                sunGlowColor: {{ value: new THREE.Color(0xffdfba) }}
+            }};
+            const skyGeo = new THREE.SphereGeometry(520, 32, 20);
+            const skyMat = new THREE.ShaderMaterial({{
+                uniforms: skyUniforms,
+                side: THREE.BackSide,
+                depthWrite: false,
+                fog: false,
+                vertexShader: `
+                    varying vec3 vWorldDir;
+                    void main() {{
+                        vec4 wp = modelMatrix * vec4(position, 1.0);
+                        vWorldDir = normalize(position);
+                        gl_Position = projectionMatrix * viewMatrix * wp;
+                    }}
+                `,
+                fragmentShader: `
+                    uniform vec3 topColor;
+                    uniform vec3 midColor;
+                    uniform vec3 horizonColor;
+                    uniform vec3 bottomColor;
+                    uniform vec3 sunDir;
+                    uniform vec3 sunGlowColor;
+                    varying vec3 vWorldDir;
+                    void main() {{
+                        vec3 d = normalize(vWorldDir);
+                        float h = d.y;
+                        vec3 col;
+                        if (h >= 0.0) {{
+                            float m = smoothstep(0.0, 0.22, h);
+                            float t = smoothstep(0.16, 0.72, h);
+                            col = mix(horizonColor, midColor, m);
+                            col = mix(col, topColor, t);
+                        }} else {{
+                            float b = smoothstep(0.0, -0.35, h);
+                            col = mix(horizonColor, bottomColor, b);
+                        }}
+                        float sunDot = max(dot(d, normalize(sunDir)), 0.0);
+                        float glow = pow(sunDot, 12.0) * 0.22 + pow(sunDot, 140.0) * 0.45;
+                        float horizonMask = 1.0 - smoothstep(-0.08, 0.65, abs(h - 0.12));
+                        col += sunGlowColor * glow * (0.4 + 0.6 * horizonMask);
+                        gl_FragColor = vec4(col, 1.0);
+                    }}
+                `
+            }});
+            skyDome = new THREE.Mesh(skyGeo, skyMat);
+            scene.add(skyDome);
+        }}
+
         function init() {{
             const container = document.getElementById("canvas-container");
 
             scene = new THREE.Scene();
-            scene.background = new THREE.Color(0x080c16);
-            scene.fog = new THREE.FogExp2(0x080c16, 0.0026);
+            scene.background = SKY_HORIZON.clone();
+            scene.fog = new THREE.FogExp2(SKY_HORIZON.getHex(), 0.0029);
 
             camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.5, 1200);
             camera.position.set(-45, 16, 12);
 
-            renderer = new THREE.WebGLRenderer({{ antialias: true, alpha: true }});
+            renderer = new THREE.WebGLRenderer({{ antialias: true, alpha: false }});
             renderer.setSize(window.innerWidth, window.innerHeight);
             renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.08;
+            renderer.outputEncoding = THREE.sRGBEncoding;
             renderer.shadowMap.enabled = true;
             renderer.shadowMap.type = THREE.PCFSoftShadowMap;
             container.appendChild(renderer.domElement);
+
+            buildSkyDome();
 
             controls = new THREE.OrbitControls(camera, renderer.domElement);
             controls.enableDamping = true;
@@ -1433,11 +1601,11 @@ html_content = f"""<!DOCTYPE html>
             }};
             renderer.domElement.style.touchAction = "none";
 
-            // Lighting
-            const ambient = new THREE.AmbientLight(0xffffff, 0.52);
+            // Lighting: crisp afternoon directional sun carving shadows against cool sky fill
+            const ambient = new THREE.AmbientLight(0xdce8f5, 0.24);
             scene.add(ambient);
 
-            sunLight = new THREE.DirectionalLight(0xfffaed, 1.45);
+            sunLight = new THREE.DirectionalLight(0xfff1d6, 1.85);
             updateSunPosition(315);
             sunLight.castShadow = true;
             sunLight.shadow.mapSize.width = IS_MOBILE ? 2048 : 4096;
@@ -1449,9 +1617,10 @@ html_content = f"""<!DOCTYPE html>
             sunLight.shadow.camera.top = WORLD_H * 0.62;
             sunLight.shadow.camera.bottom = -WORLD_H * 0.62;
             sunLight.shadow.bias = -0.0004;
+            sunLight.shadow.normalBias = 0.02;
             scene.add(sunLight);
 
-            const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x1e293b, 0.45);
+            const hemiLight = new THREE.HemisphereLight(0x9bc0e3, 0x31362a, 0.56);
             scene.add(hemiLight);
 
             buildTerrainMesh();
@@ -1506,9 +1675,9 @@ html_content = f"""<!DOCTYPE html>
 
             // Legend ticks from the actual DEM range
             const tickVals = [MIN_E, 600, (MIN_E + MAX_E) / 2, MAX_E];
-            const tickNames = ["River", "Valleys", "", "Summit"];
+            const tickNames = ["River", "Valleys", "Mid", "Summit"];
             document.getElementById("legend-ticks").innerHTML = tickVals.map((v, i) =>
-                "<span>" + Math.round(v).toLocaleString() + "ft" + (tickNames[i] ? " (" + tickNames[i] + ")" : "") + "</span>").join("");
+                "<span>" + Math.round(v).toLocaleString() + " ft" + (tickNames[i] ? "<br><small>" + tickNames[i] + "</small>" : "") + "</span>").join("");
             const lt = [0, (600 - MIN_E) / (MAX_E - MIN_E), 0.5, 0.72, 1].map(t => Math.max(0, Math.min(1, t)));
             document.querySelector(".legend-bar").style.background = "linear-gradient(to right," +
                 lt.map(t => "#" + getElevationColor(MIN_E + t * (MAX_E - MIN_E)).getHexString() + " " + (t * 100).toFixed(0) + "%").join(",") + ")";
@@ -1608,24 +1777,65 @@ html_content = f"""<!DOCTYPE html>
 
         function updateSunPosition(deg) {{
             const rad = (deg * Math.PI) / 180;
-            const dist = 90;
-            sunLight.position.set(Math.cos(rad) * dist, 55, Math.sin(rad) * dist);
+            const dist = 95;
+            const sx = Math.cos(rad) * dist;
+            const sy = 50;
+            const sz = Math.sin(rad) * dist;
+            sunLight.position.set(sx, sy, sz);
+            if (skyUniforms) {{
+                skyUniforms.sunDir.value.set(sx, sy * 0.72, sz).normalize();
+            }}
         }}
 
+        // Fast deterministic 2D value noise for organic foliage / micro-relief variation
+        function hash2D(ix, iy) {{
+            let n = Math.imul(ix, 374761393) + Math.imul(iy, 668265263);
+            n = (n ^ (n >>> 13)) | 0;
+            n = Math.imul(n, 1274126177);
+            return ((n ^ (n >>> 16)) >>> 0) / 4294967295;
+        }}
+
+        function valueNoise2D(x, y) {{
+            const ix = Math.floor(x), iy = Math.floor(y);
+            const fx = x - ix, fy = y - iy;
+            const ux = fx * fx * (3 - 2 * fx);
+            const uy = fy * fy * (3 - 2 * fy);
+            const a = hash2D(ix, iy);
+            const b = hash2D(ix + 1, iy);
+            const c = hash2D(ix, iy + 1);
+            const d = hash2D(ix + 1, iy + 1);
+            return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+        }}
+
+        function fbmNoise(x, y) {{
+            return valueNoise2D(x, y) * 0.55 +
+                   valueNoise2D(x * 2.03 + 17.1, y * 2.03 + 9.2) * 0.30 +
+                   valueNoise2D(x * 4.11 + 31.7, y * 4.11 + 4.8) * 0.15;
+        }}
+
+        // Natural Ridge & Valley Pennsylvania hypsometric palette
         function getElevationColor(e) {{
             const t = Math.max(0, Math.min(1, (e - MIN_E) / (MAX_E - MIN_E)));
             const color = new THREE.Color();
 
-            if (t < 0.12) {{
-                color.lerpColors(new THREE.Color(0x0f766e), new THREE.Color(0x15803d), t / 0.12);
-            }} else if (t < 0.35) {{
-                color.lerpColors(new THREE.Color(0x15803d), new THREE.Color(0x65a30d), (t - 0.12) / 0.23);
-            }} else if (t < 0.58) {{
-                color.lerpColors(new THREE.Color(0x65a30d), new THREE.Color(0xd97706), (t - 0.35) / 0.23);
-            }} else if (t < 0.82) {{
-                color.lerpColors(new THREE.Color(0xd97706), new THREE.Color(0x9a3412), (t - 0.58) / 0.24);
+            if (t < 0.08) {{
+                // Susquehanna / Juniata river floodplain — muted alluvial green-teal
+                color.lerpColors(new THREE.Color(0x2f5449), new THREE.Color(0x416649), t / 0.08);
+            }} else if (t < 0.28) {{
+                // Lykens Valley agricultural floor — lush sage-emerald
+                color.lerpColors(new THREE.Color(0x416649), new THREE.Color(0x5d7a51), (t - 0.08) / 0.20);
+            }} else if (t < 0.50) {{
+                // Lower forested slopes — deep Appalachian hardwood green
+                color.lerpColors(new THREE.Color(0x5d7a51), new THREE.Color(0x426140), (t - 0.28) / 0.22);
+            }} else if (t < 0.72) {{
+                // Upper forested mid-slopes — muted olive-moss & oak-pine
+                color.lerpColors(new THREE.Color(0x426140), new THREE.Color(0x6d7047), (t - 0.50) / 0.22);
+            }} else if (t < 0.88) {{
+                // High ridge flanks — warm earthy ochre-umber
+                color.lerpColors(new THREE.Color(0x6d7047), new THREE.Color(0x967f5c), (t - 0.72) / 0.16);
             }} else {{
-                color.lerpColors(new THREE.Color(0x9a3412), new THREE.Color(0xf1f5f9), (t - 0.82) / 0.18);
+                // Tuscarora sandstone ridge crests — weathered buff/slate stone
+                color.lerpColors(new THREE.Color(0x967f5c), new THREE.Color(0xbdb19e), (t - 0.88) / 0.12);
             }}
             return color;
         }}
@@ -1652,13 +1862,14 @@ html_content = f"""<!DOCTYPE html>
         }}
 
         // ------------------------------------------------------------------
-        // Painted map texture: hypsometric tint + slope shading (base layer),
-        // 100-ft contours (cached layer), then vector overlays per toggle.
+        // Painted map texture: hypsometric tint + slope/aspect/AO shading +
+        // subtle organic canopy grain (base layer), softened 100-ft contours
+        // (cached layer), vector overlays, and matched roughness/bump maps.
         // ------------------------------------------------------------------
         function buildMapLayers(maxTex) {{
             const W = Math.min(maxTex, IS_MOBILE ? 2048 : 4096);
             const H = Math.round(W * WORLD_H / WORLD_W);
-            const makeCanvas = () => {{ const c = document.createElement("canvas"); c.width = W; c.height = H; return c; }};
+            const makeCanvas = (w = W, h = H) => {{ const c = document.createElement("canvas"); c.width = w; c.height = h; return c; }};
 
             const lut = [];
             for (let i = 0; i < 256; i++) {{
@@ -1685,63 +1896,141 @@ html_content = f"""<!DOCTYPE html>
                     const e = sampleGrid(r, c);
                     const p = y * W + x;
 
-                    // slope shade: darken steep flanks, lift flats (direction-free so it works with any sun angle)
-                    const dx = sampleGrid(r, c + 0.6) - sampleGrid(r, c - 0.6);
-                    const dy = sampleGrid(r + 0.6, c) - sampleGrid(r - 0.6, c);
-                    const gradFt = Math.sqrt(dx * dx + dy * dy) / 1.2;          // ft per grid cell
+                    // Gradient for slope shading & contour antialiasing
+                    const dx = sampleGrid(r, c + 0.65) - sampleGrid(r, c - 0.65);
+                    const dy = sampleGrid(r + 0.65, c) - sampleGrid(r - 0.65, c);
+                    const gradFt = Math.sqrt(dx * dx + dy * dy) / 1.3;
                     const slope = gradFt * 0.3048 / cellM;
-                    const shade = 1.06 - Math.min(0.32, slope * 0.9);
 
-                    // antialiased contours: pixel distance to the nearest contour line
-                    const gradPx = Math.max(1e-4, gradFt * cx);                  // ft per texture pixel
+                    // Multi-scale curvature: darken concave valleys (AO), lift sharp ridge crests
+                    const avgNb = 0.25 * (
+                        sampleGrid(r, c + 2.4) + sampleGrid(r, c - 2.4) +
+                        sampleGrid(r + 2.4, c) + sampleGrid(r - 2.4, c)
+                    );
+                    const curv = Math.max(-1, Math.min(1, (e - avgNb) / 65));
+                    const aoLift = curv * 0.085;
+
+                    // Direction-free slope darkening (works cleanly under any sun azimuth)
+                    const slopeShade = 1.03 - Math.min(0.24, slope * 0.68);
+
+                    // Subtle organic forest/meadow variation + fine grain
+                    const nBroad = fbmNoise(c * 0.08, r * 0.08) - 0.5;
+                    const nFine = valueNoise2D(c * 0.85 + 11.3, r * 0.85 + 5.7) - 0.5;
+                    const texVar = 1.0 + nBroad * 0.14 + nFine * 0.05;
+
+                    // Subtle exposed rock tint on steep upper flanks
+                    const rockBlend = Math.max(0, Math.min(0.32, (slope - 0.22) * 0.95));
+
+                    // Softened aspect warmth (subtle NW warm tint vs SE cool slate)
+                    const aspectNorm = gradFt > 0.5 ? (-dx - dy) / (gradFt * 1.414) : 0;
+                    const warmR = 1.0 + aspectNorm * 0.03;
+                    const coolB = 1.0 - aspectNorm * 0.03;
+
+                    // Refined antialiased contours — fade gently on very flat valley floors to avoid DEM speckle
+                    const gradPx = Math.max(1e-4, gradFt * cx);
                     const level = Math.round(e / INTERVAL) * INTERVAL;
                     const distPx = Math.abs(e - level) / gradPx;
                     const isIndex = level % INDEX === 0;
-                    const spacingPx = INTERVAL / gradPx;                        // gap between neighbouring lines
-                    const halfW = isIndex ? 1.3 : 0.75;
-                    let a = Math.max(0, Math.min(1, halfW + 0.5 - distPx));
-                    if (!isIndex) a *= Math.max(0, Math.min(1, (spacingPx - 3) / 4)); // fade where lines crowd
+                    const spacingPx = INTERVAL / gradPx;
+                    const halfW = isIndex ? 1.15 : 0.65;
+                    let a = Math.max(0, Math.min(1, halfW + 0.55 - distPx));
+                    const flatFade = Math.max(0.15, Math.min(1, (slope - 0.012) / 0.055));
+                    if (!isIndex) {{
+                        a *= Math.max(0, Math.min(1, (spacingPx - 4) / 5));
+                        a *= flatFade;
+                    }} else {{
+                        a *= (0.45 + 0.55 * flatFade);
+                    }}
                     if (a > 0) {{
-                        cd[p * 4] = isIndex ? 30 : 63;
-                        cd[p * 4 + 1] = isIndex ? 18 : 42;
-                        cd[p * 4 + 2] = isIndex ? 5 : 20;
-                        cd[p * 4 + 3] = a * (isIndex ? 190 : 110);
+                        cd[p * 4]     = isIndex ? 50 : 66;
+                        cd[p * 4 + 1] = isIndex ? 41 : 56;
+                        cd[p * 4 + 2] = isIndex ? 30 : 42;
+                        cd[p * 4 + 3] = a * (isIndex ? 115 : 52);
                     }}
 
                     const t = Math.max(0, Math.min(255, Math.round((e - MIN_E) / (MAX_E - MIN_E) * 255)));
                     const col = lut[t];
-                    bd[p * 4] = col[0] * shade;
-                    bd[p * 4 + 1] = col[1] * shade;
-                    bd[p * 4 + 2] = col[2] * shade;
+                    const mult = Math.max(0.62, Math.min(1.16, slopeShade + aoLift)) * texVar;
+                    let rr = col[0] * mult * warmR;
+                    let gg = col[1] * mult;
+                    let bb = col[2] * mult * coolB;
+                    if (rockBlend > 0) {{
+                        const rockR = 132 * slopeShade, rockG = 126 * slopeShade, rockB = 116 * slopeShade;
+                        rr = rr + (rockR - rr) * rockBlend;
+                        gg = gg + (rockG - gg) * rockBlend;
+                        bb = bb + (rockB - bb) * rockBlend;
+                    }}
+                    bd[p * 4]     = Math.max(0, Math.min(255, rr));
+                    bd[p * 4 + 1] = Math.max(0, Math.min(255, gg));
+                    bd[p * 4 + 2] = Math.max(0, Math.min(255, bb));
                     bd[p * 4 + 3] = 255;
                 }}
             }}
             bctx.putImageData(base, 0, 0);
             cctx.putImageData(cont, 0, 0);
 
+            // Micro-relief bump map (2048px wide max for speed & VRAM efficiency)
+            const RW = Math.min(W, 2048);
+            const RH = Math.round(RW * WORLD_H / WORLD_W);
+            bumpCanvas = makeCanvas(RW, RH);
+            bumpCtx = bumpCanvas.getContext("2d");
+            const bImg = bumpCtx.createImageData(RW, RH);
+            const bpd = bImg.data;
+            const rRy = (ROWS - 1) / (RH - 1), rCx = (COLS - 1) / (RW - 1);
+            for (let y = 0; y < RH; y++) {{
+                const r = y * rRy;
+                for (let x = 0; x < RW; x++) {{
+                    const c = x * rCx;
+                    const n1 = valueNoise2D(c * 1.1, r * 1.1);
+                    const n2 = valueNoise2D(c * 2.9 + 21.4, r * 2.9 + 7.2);
+                    const v = Math.max(0, Math.min(255, Math.round(128 + (n1 * 0.65 + n2 * 0.35 - 0.5) * 145)));
+                    const p = (y * RW + x) * 4;
+                    bpd[p] = bpd[p + 1] = bpd[p + 2] = v;
+                    bpd[p + 3] = 255;
+                }}
+            }}
+            bumpCtx.putImageData(bImg, 0, 0);
+            bumpTexture = new THREE.CanvasTexture(bumpCanvas);
+            bumpTexture.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+
+            // Roughness map canvas (matte forest ~0.89-0.95, water updated in composeMap to ~0.16)
+            roughCanvas = makeCanvas(RW, RH);
+            roughCtx = roughCanvas.getContext("2d");
+            roughTexture = new THREE.CanvasTexture(roughCanvas);
+            roughTexture.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+
             mapCanvas = makeCanvas();
             mapCtx = mapCanvas.getContext("2d");
             mapTexture = new THREE.CanvasTexture(mapCanvas);
+            mapTexture.encoding = THREE.sRGBEncoding;
             mapTexture.anisotropy = renderer.capabilities.getMaxAnisotropy();
             composeMap();
         }}
 
-        function toPx(lon, lat) {{
-            return [(lon - B.lon_min) / (B.lon_max - B.lon_min) * mapCanvas.width,
-                    (B.lat_max - lat) / (B.lat_max - B.lat_min) * mapCanvas.height];
+        function toPxScaled(lon, lat, w, h) {{
+            return [(lon - B.lon_min) / (B.lon_max - B.lon_min) * w,
+                    (B.lat_max - lat) / (B.lat_max - B.lat_min) * h];
         }}
 
-        function tracePath(ctx, p, close) {{
+        function toPx(lon, lat) {{
+            return toPxScaled(lon, lat, mapCanvas.width, mapCanvas.height);
+        }}
+
+        function tracePathScaled(ctx, p, close, w, h) {{
             for (let i = 0; i < p.length; i += 2) {{
-                const [x, y] = toPx(p[i], p[i + 1]);
+                const [x, y] = toPxScaled(p[i], p[i + 1], w, h);
                 if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
             }}
             if (close) ctx.closePath();
         }}
 
-        function strokeAll(ctx, items, width, color, dash) {{
+        function tracePath(ctx, p, close) {{
+            tracePathScaled(ctx, p, close, mapCanvas.width, mapCanvas.height);
+        }}
+
+        function strokeAllScaled(ctx, items, width, color, dash, w, h) {{
             ctx.beginPath();
-            items.forEach(it => tracePath(ctx, it.p, false));
+            items.forEach(it => tracePathScaled(ctx, it.p, false, w, h));
             ctx.lineWidth = width;
             ctx.strokeStyle = color;
             ctx.setLineDash(dash || []);
@@ -1749,12 +2038,16 @@ html_content = f"""<!DOCTYPE html>
             ctx.setLineDash([]);
         }}
 
+        function strokeAll(ctx, items, width, color, dash) {{
+            strokeAllScaled(ctx, items, width, color, dash, mapCanvas.width, mapCanvas.height);
+        }}
+
         const ROAD_STYLE = {{
-            motorway: {{ w: 7.5, fill: "#ef4444", rank: 5 }},
-            trunk:    {{ w: 6.5, fill: "#f97316", rank: 4 }},
-            primary:  {{ w: 5.5, fill: "#fb923c", rank: 3 }},
-            secondary:{{ w: 4.2, fill: "#facc15", rank: 2 }},
-            tertiary: {{ w: 2.8, fill: "#fde68a", rank: 1 }}
+            motorway: {{ w: 5.4, fill: "#b84f3d", rank: 5 }},
+            trunk:    {{ w: 4.6, fill: "#c97d3e", rank: 4 }},
+            primary:  {{ w: 3.9, fill: "#d1a454", rank: 3 }},
+            secondary:{{ w: 3.0, fill: "#d6c081", rank: 2 }},
+            tertiary: {{ w: 2.0, fill: "#cfc7b4", rank: 1 }}
         }};
 
         function composeMap() {{
@@ -1767,33 +2060,38 @@ html_content = f"""<!DOCTYPE html>
             if (layers.contours) ctx.drawImage(contourLayer, 0, 0);
 
             if (layers.water) {{
-                ctx.fillStyle = "#1d6fb8";
+                // Subtle dark muddy/shaded bank casing beneath water polygons & rivers
+                ctx.lineWidth = 2.6 * k;
+                ctx.strokeStyle = "rgba(22, 42, 48, 0.52)";
+                ctx.fillStyle = "#1f5575";
                 OVL.water.forEach(w => {{
                     ctx.beginPath();
                     w.rings.forEach(r => tracePath(ctx, r, true));
+                    ctx.stroke();
                     ctx.fill("evenodd");
                 }});
-                strokeAll(ctx, OVL.streams.filter(s => !s.n), 1.6 * k, "rgba(56,189,248,0.75)");
-                strokeAll(ctx, OVL.streams.filter(s => s.n && s.k !== "river"), 2.8 * k, "#38bdf8");
-                strokeAll(ctx, OVL.streams.filter(s => s.k === "river"), 5 * k, "#1d6fb8");
+                strokeAll(ctx, OVL.streams.filter(s => s.k === "river"), 6.2 * k, "rgba(20, 40, 48, 0.50)");
+                strokeAll(ctx, OVL.streams.filter(s => s.k === "river"), 4.6 * k, "#235d80");
+                strokeAll(ctx, OVL.streams.filter(s => !s.n), 1.4 * k, "rgba(49, 108, 138, 0.68)");
+                strokeAll(ctx, OVL.streams.filter(s => s.n && s.k !== "river"), 2.4 * k, "#2f7396");
             }}
 
             if (layers.bounds) {{
-                strokeAll(ctx, OVL.boundaries.filter(b => b.lvl === 8), 2.2 * k, "rgba(226,232,240,0.55)", [10 * k, 7 * k]);
-                strokeAll(ctx, OVL.boundaries.filter(b => b.lvl === 6), 7 * k, "rgba(192,132,252,0.35)");
-                strokeAll(ctx, OVL.boundaries.filter(b => b.lvl === 6), 3 * k, "#c084fc", [18 * k, 9 * k]);
+                strokeAll(ctx, OVL.boundaries.filter(b => b.lvl === 8), 1.6 * k, "rgba(226, 232, 240, 0.34)", [9 * k, 8 * k]);
+                strokeAll(ctx, OVL.boundaries.filter(b => b.lvl === 6), 5.0 * k, "rgba(167, 139, 250, 0.22)");
+                strokeAll(ctx, OVL.boundaries.filter(b => b.lvl === 6), 2.2 * k, "rgba(196, 181, 253, 0.72)", [16 * k, 9 * k]);
             }}
 
             if (layers.rail) {{
-                strokeAll(ctx, OVL.rails, 4 * k, "#1e293b");
-                strokeAll(ctx, OVL.rails, 2 * k, "#e2e8f0", [10 * k, 10 * k]);
+                strokeAll(ctx, OVL.rails, 3.0 * k, "rgba(24, 28, 32, 0.78)");
+                strokeAll(ctx, OVL.rails, 1.4 * k, "#cbd5e1", [9 * k, 9 * k]);
             }}
 
             if (layers.roads) {{
                 const order = Object.keys(ROAD_STYLE).sort((a, b) => ROAD_STYLE[a].rank - ROAD_STYLE[b].rank);
                 order.forEach(cls => {{
                     const s = ROAD_STYLE[cls];
-                    strokeAll(ctx, OVL.roads.filter(r => r.c === cls), (s.w + 2.4) * k, "rgba(15,23,42,0.85)");
+                    strokeAll(ctx, OVL.roads.filter(r => r.c === cls), (s.w + 1.6) * k, "rgba(24, 28, 24, 0.56)");
                 }});
                 order.forEach(cls => {{
                     const s = ROAD_STYLE[cls];
@@ -1802,9 +2100,30 @@ html_content = f"""<!DOCTYPE html>
                 drawRouteShields(ctx, k);
             }}
             if (mapTexture) mapTexture.needsUpdate = true;
+
+            // Sync roughnessMap so rivers/lakes glint under the directional sun while forests stay matte
+            if (roughCtx) {{
+                const rw = roughCanvas.width, rh = roughCanvas.height;
+                const rk = rw / 4096;
+                roughCtx.fillStyle = "rgb(232,232,232)"; // ~0.91 matte forest/ridge
+                roughCtx.fillRect(0, 0, rw, rh);
+                roughCtx.lineJoin = "round";
+                roughCtx.lineCap = "round";
+                if (layers.water) {{
+                    roughCtx.fillStyle = "rgb(42,42,42)"; // ~0.16 glossy water
+                    OVL.water.forEach(w => {{
+                        roughCtx.beginPath();
+                        w.rings.forEach(r => tracePathScaled(roughCtx, r, true, rw, rh));
+                        roughCtx.fill("evenodd");
+                    }});
+                    strokeAllScaled(roughCtx, OVL.streams.filter(s => s.k === "river"), 5.0 * rk, "rgb(42,42,42)", null, rw, rh);
+                    strokeAllScaled(roughCtx, OVL.streams.filter(s => s.n && s.k !== "river"), 2.8 * rk, "rgb(52,52,52)", null, rw, rh);
+                }}
+                if (roughTexture) roughTexture.needsUpdate = true;
+            }}
         }}
 
-        // Route shields ("US 209", "PA 147") placed along each numbered route, spaced apart
+        // Route shields ("US-209", "PA-147") — compact, crisp and sparsely spaced to avoid clutter
         function drawRouteShields(ctx, k) {{
             const placed = [];
             const byRef = {{}};
@@ -1816,33 +2135,44 @@ html_content = f"""<!DOCTYPE html>
                     (byRef[ref] = byRef[ref] || []).push(r);
                 }});
             }});
-            ctx.font = "bold " + Math.round(17 * k) + "px Segoe UI, Arial, sans-serif";
+            const fontSize = Math.max(8, Math.round(9.5 * k));
+            ctx.font = "700 " + fontSize + "px Segoe UI, Arial, sans-serif";
             ctx.textAlign = "center";
             ctx.textBaseline = "middle";
             Object.keys(byRef).forEach(ref => {{
                 const ways = byRef[ref].slice().sort((a, b) => b.p.length - a.p.length);
                 let count = 0;
                 for (const w of ways) {{
-                    if (count >= 4) break;
+                    if (count >= 2) break;
                     const mid = (Math.floor(w.p.length / 4)) * 2;
                     const [x, y] = toPx(w.p[mid], w.p[mid + 1]);
-                    if (x < 30 || y < 20 || x > mapCanvas.width - 30 || y > mapCanvas.height - 20) continue;
-                    if (placed.some(p => Math.hypot(p[0] - x, p[1] - y) < 380 * k)) continue;
+                    if (x < 32 || y < 22 || x > mapCanvas.width - 32 || y > mapCanvas.height - 22) continue;
+                    if (placed.some(p => Math.hypot(p[0] - x, p[1] - y) < 560 * k)) continue;
                     placed.push([x, y]);
                     count++;
                     const label = ref.replace(" ", "-");
-                    const tw = ctx.measureText(label).width + 14 * k;
-                    const th = 23 * k;
+                    const tw = ctx.measureText(label).width + 8 * k;
+                    const th = 12.5 * k;
+                    const rx = x - tw / 2, ry = y - th / 2, rad = 2.5 * k;
                     const isUS = ref.startsWith("US") || ref.startsWith("I");
-                    ctx.fillStyle = isUS ? "#f8fafc" : "#1e3a8a";
-                    ctx.strokeStyle = isUS ? "#0f172a" : "#facc15";
-                    ctx.lineWidth = 2 * k;
+                    ctx.fillStyle = isUS ? "rgba(241,245,249,0.92)" : "rgba(30,58,108,0.92)";
+                    ctx.strokeStyle = isUS ? "rgba(30,41,59,0.85)" : "rgba(226,195,95,0.88)";
+                    ctx.lineWidth = 1.2 * k;
                     ctx.beginPath();
-                    ctx.rect(x - tw / 2, y - th / 2, tw, th);
+                    ctx.moveTo(rx + rad, ry);
+                    ctx.lineTo(rx + tw - rad, ry);
+                    ctx.quadraticCurveTo(rx + tw, ry, rx + tw, ry + rad);
+                    ctx.lineTo(rx + tw, ry + th - rad);
+                    ctx.quadraticCurveTo(rx + tw, ry + th, rx + tw - rad, ry + th);
+                    ctx.lineTo(rx + rad, ry + th);
+                    ctx.quadraticCurveTo(rx, ry + th, rx, ry + th - rad);
+                    ctx.lineTo(rx, ry + rad);
+                    ctx.quadraticCurveTo(rx, ry, rx + rad, ry);
+                    ctx.closePath();
                     ctx.fill();
                     ctx.stroke();
-                    ctx.fillStyle = isUS ? "#0f172a" : "#facc15";
-                    ctx.fillText(label, x, y + 1);
+                    ctx.fillStyle = isUS ? "#1e293b" : "#f3dca0";
+                    ctx.fillText(label, x, y + 0.4 * k);
                 }}
             }});
         }}
@@ -1861,8 +2191,11 @@ html_content = f"""<!DOCTYPE html>
 
             const mat = new THREE.MeshStandardMaterial({{
                 map: mapTexture,
-                roughness: 0.86,
-                metalness: 0.02,
+                roughnessMap: roughTexture,
+                roughness: 1.0,
+                metalness: 0.04,
+                bumpMap: bumpTexture,
+                bumpScale: 0.09,
                 flatShading: false
             }});
 
@@ -1882,14 +2215,69 @@ html_content = f"""<!DOCTYPE html>
             scene.add(wireframeMesh);
         }}
 
+        function createStrataTexture() {{
+            const W = 512, H = 256;
+            const c = document.createElement("canvas");
+            c.width = W;
+            c.height = H;
+            const ctx = c.getContext("2d");
+
+            // Base sedimentary rock bands (Devonian red-brown shale, dark siltstone, Tuscarora sandstone)
+            const palette = [
+                [46, 52, 58],   // dark slate
+                [64, 58, 52],   // buff sandstone
+                [59, 46, 42],   // red-brown shale
+                [39, 44, 50],   // deep siltstone
+                [74, 70, 62],   // weathered sandstone
+                [44, 48, 52]    // dark gray shale
+            ];
+            const img = ctx.createImageData(W, H);
+            const d = img.data;
+            for (let y = 0; y < H; y++) {{
+                const v = y / H; // 0 = top, 1 = bottom
+                const depthDarken = 1.0 - v * 0.48;
+                for (let x = 0; x < W; x++) {{
+                    const u = x / W;
+                    const wave = Math.sin(u * Math.PI * 2 * 2) * 0.018 + Math.sin(u * Math.PI * 2 * 5 + 1.3) * 0.006;
+                    const bandPos = (v + wave) * 14.0;
+                    const bi = Math.floor(Math.abs(bandPos)) % palette.length;
+                    const bj = (bi + 1) % palette.length;
+                    const bf = bandPos - Math.floor(bandPos);
+                    const blend = bf > 0.85 ? (bf - 0.85) / 0.15 : 0;
+                    const p1 = palette[bi], p2 = palette[bj];
+                    const grain = (valueNoise2D(x * 0.45, y * 1.6) - 0.5) * 14;
+                    const p = (y * W + x) * 4;
+                    d[p]     = Math.max(0, Math.min(255, ((p1[0] * (1 - blend) + p2[0] * blend) + grain) * depthDarken));
+                    d[p + 1] = Math.max(0, Math.min(255, ((p1[1] * (1 - blend) + p2[1] * blend) + grain) * depthDarken));
+                    d[p + 2] = Math.max(0, Math.min(255, ((p1[2] * (1 - blend) + p2[2] * blend) + grain) * depthDarken));
+                    d[p + 3] = 255;
+                }}
+            }}
+            ctx.putImageData(img, 0, 0);
+
+            const tex = new THREE.CanvasTexture(c);
+            tex.wrapS = THREE.RepeatWrapping;
+            tex.wrapT = THREE.ClampToEdgeWrapping;
+            tex.encoding = THREE.sRGBEncoding;
+            return tex;
+        }}
+
         function buildPedestalSkirts() {{
             baseSkirtGroup = new THREE.Group();
             skirtGeoms = [];
 
+            const strataTex = createStrataTexture();
             const skirtMat = new THREE.MeshStandardMaterial({{
-                color: 0x111827,
-                roughness: 0.95,
-                metalness: 0.05,
+                map: strataTex,
+                roughness: 0.94,
+                metalness: 0.04,
+                side: THREE.DoubleSide
+            }});
+
+            const baseMat = new THREE.MeshStandardMaterial({{
+                color: 0x161a20,
+                roughness: 0.96,
+                metalness: 0.04,
                 side: THREE.DoubleSide
             }});
 
@@ -1898,7 +2286,7 @@ html_content = f"""<!DOCTYPE html>
                 const y = calcHeight(ELEV[0][c]);
                 const z = -WORLD_H * 0.5;
                 return [x, y, z];
-            }});
+            }}, 3.0);
             baseSkirtGroup.add(new THREE.Mesh(nGeom, skirtMat));
             skirtGeoms.push({{ geom: nGeom, type: "north" }});
 
@@ -1907,7 +2295,7 @@ html_content = f"""<!DOCTYPE html>
                 const y = calcHeight(ELEV[ROWS - 1][c]);
                 const z = WORLD_H * 0.5;
                 return [x, y, z];
-            }});
+            }}, 3.0);
             baseSkirtGroup.add(new THREE.Mesh(sGeom, skirtMat));
             skirtGeoms.push({{ geom: sGeom, type: "south" }});
 
@@ -1916,7 +2304,7 @@ html_content = f"""<!DOCTYPE html>
                 const y = calcHeight(ELEV[r][0]);
                 const z = ((r / (ROWS - 1)) - 0.5) * WORLD_H;
                 return [x, y, z];
-            }});
+            }}, 2.2);
             baseSkirtGroup.add(new THREE.Mesh(wGeom, skirtMat));
             skirtGeoms.push({{ geom: wGeom, type: "west" }});
 
@@ -1925,31 +2313,38 @@ html_content = f"""<!DOCTYPE html>
                 const y = calcHeight(ELEV[r][COLS - 1]);
                 const z = ((r / (ROWS - 1)) - 0.5) * WORLD_H;
                 return [x, y, z];
-            }});
+            }}, 2.2);
             baseSkirtGroup.add(new THREE.Mesh(eGeom, skirtMat));
             skirtGeoms.push({{ geom: eGeom, type: "east" }});
 
             const baseGeom = new THREE.PlaneGeometry(WORLD_W, WORLD_H);
             baseGeom.rotateX(Math.PI / 2);
             baseGeom.translate(0, PEDESTAL_BASE_Y, 0);
-            baseSkirtGroup.add(new THREE.Mesh(baseGeom, skirtMat));
+            baseSkirtGroup.add(new THREE.Mesh(baseGeom, baseMat));
 
             scene.add(baseSkirtGroup);
         }}
 
-        function createEdgeSkirtGeometry(count, coordFn) {{
+        function createEdgeSkirtGeometry(count, coordFn, uRepeat = 2.0) {{
             const geom = new THREE.BufferGeometry();
             const positions = new Float32Array(count * 2 * 3);
+            const uvs = new Float32Array(count * 2 * 2);
             const indices = [];
 
             for (let i = 0; i < count; i++) {{
                 const [x, yTop, z] = coordFn(i);
+                const u = (i / (count - 1)) * uRepeat;
                 positions[i * 6 + 0] = x;
                 positions[i * 6 + 1] = yTop;
                 positions[i * 6 + 2] = z;
                 positions[i * 6 + 3] = x;
                 positions[i * 6 + 4] = PEDESTAL_BASE_Y;
                 positions[i * 6 + 5] = z;
+
+                uvs[i * 4 + 0] = u;
+                uvs[i * 4 + 1] = 1.0;
+                uvs[i * 4 + 2] = u;
+                uvs[i * 4 + 3] = 0.0;
 
                 if (i < count - 1) {{
                     const t0 = i * 2;
@@ -1962,6 +2357,7 @@ html_content = f"""<!DOCTYPE html>
             }}
 
             geom.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+            geom.setAttribute("uv", new THREE.BufferAttribute(uvs, 2));
             geom.setIndex(indices);
             geom.computeVertexNormals();
             return geom;
@@ -2045,23 +2441,25 @@ html_content = f"""<!DOCTYPE html>
                 }}
                 if (feat.type === "river" && feat.category === "geomorphic" && /Gap/.test(feat.name)) tagText = "GAP";
 
-                const needleH = feat.type === "borough" ? 1.5 : feat.type === "hamlet" ? 0.55 : 1.05;
-                const pinGeom = new THREE.CylinderGeometry(0.06, 0.06, needleH, 6);
+                const needleH = feat.type === "borough" ? 1.15 : feat.type === "hamlet" ? 0.42 : 0.82;
+                const stemR = feat.type === "borough" ? 0.028 : feat.type === "hamlet" ? 0.018 : 0.022;
+                const pinGeom = new THREE.CylinderGeometry(stemR * 0.75, stemR, needleH, 8);
                 pinGeom.translate(0, needleH * 0.5, 0);
-                const pinMat = new THREE.MeshBasicMaterial({{ color: pinColor }});
+                const pinMat = new THREE.MeshBasicMaterial({{ color: pinColor, transparent: true, opacity: 0.78 }});
                 const pinMesh = new THREE.Mesh(pinGeom, pinMat);
                 pinGroup.add(pinMesh);
 
-                const orbRadius = feat.type === "borough" ? 0.3 : feat.type === "hamlet" ? 0.12 : 0.2;
-                const orbGeom = new THREE.SphereGeometry(orbRadius, 12, 12);
-                const orbMat = new THREE.MeshBasicMaterial({{ color: feat.type === "borough" ? 0xffffff : 0xffffff }});
+                const orbRadius = feat.type === "borough" ? 0.14 : feat.type === "hamlet" ? 0.07 : 0.105;
+                const orbGeom = new THREE.SphereGeometry(orbRadius, 14, 14);
+                const orbColor = new THREE.Color(pinColor).lerp(new THREE.Color(0xf4f7fa), 0.42);
+                const orbMat = new THREE.MeshBasicMaterial({{ color: orbColor }});
                 const orbMesh = new THREE.Mesh(orbGeom, orbMat);
                 orbMesh.position.set(0, needleH, 0);
                 pinGroup.add(orbMesh);
 
-                const discGeom = new THREE.RingGeometry(0.08, feat.type === "hamlet" ? 0.18 : 0.32, 16);
+                const discGeom = new THREE.RingGeometry(0.05, feat.type === "hamlet" ? 0.12 : 0.20, 20);
                 discGeom.rotateX(-Math.PI / 2);
-                const discMat = new THREE.MeshBasicMaterial({{ color: pinColor, side: THREE.DoubleSide, transparent: true, opacity: 0.6 }});
+                const discMat = new THREE.MeshBasicMaterial({{ color: pinColor, side: THREE.DoubleSide, transparent: true, opacity: 0.48 }});
                 const discMesh = new THREE.Mesh(discGeom, discMat);
                 discMesh.position.set(0, 0.02, 0);
                 pinGroup.add(discMesh);
@@ -2071,11 +2469,12 @@ html_content = f"""<!DOCTYPE html>
                 const el = document.createElement("div");
                 el.className = "poi-label " + badgeClass;
                 if (feat.type === "hamlet") {{
-                    el.innerHTML = feat.name;
+                    el.innerHTML = "<span class=\\"poi-head\\"><span class=\\"poi-dot\\"></span>" + feat.name + "</span>";
                 }} else {{
                     const sub = (feat.type === "stream" || feat.type === "river" || feat.type === "park") ? "" :
-                        "<br><span style=\\"font-size:0.65rem;opacity:0.85;font-family:monospace;\\">" + feat.elev_ft.toLocaleString() + " ft AMSL</span>";
-                    el.innerHTML = "<strong>" + feat.name + "</strong><span class=\\"tag-pill " + tagClass + "\\">" + tagText + "</span>" + sub;
+                        "<span class=\\"poi-elev\\">" + feat.elev_ft.toLocaleString() + " ft</span>";
+                    el.innerHTML = "<span class=\\"poi-head\\"><span class=\\"poi-dot\\"></span><strong>" + feat.name + "</strong>" +
+                        (tagText ? "<span class=\\"poi-tag\\">" + tagText + "</span>" : "") + "</span>" + sub;
                 }}
 
                 el.addEventListener("click", (e) => {{
@@ -2164,29 +2563,33 @@ html_content = f"""<!DOCTYPE html>
             pois.forEach(p => {{
                 if (!isPoiEnabled(p)) {{
                     p.domElement.style.display = "none";
+                    p.pinMesh.visible = false;
                     return;
                 }}
+                const dx = camera.position.x - p.worldX, dz = camera.position.z - p.worldZ, dy = camera.position.y - p.currentWorldY;
+                const dist2 = dx * dx + dy * dy + dz * dz;
                 if (p.isHamlet) {{
-                    const dx = camera.position.x - p.worldX, dz = camera.position.z - p.worldZ, dy = camera.position.y - p.currentWorldY;
-                    const near = dx * dx + dy * dy + dz * dz < hamletRange2;
-                    p.pinMesh.visible = near;
+                    const near = dist2 < hamletRange2;
                     if (!near) {{
+                        p.pinMesh.visible = false;
                         p.domElement.style.display = "none";
                         return;
                     }}
                 }}
 
-                tempV.set(p.worldX, p.currentWorldY + p.needleH + 0.35, p.worldZ);
+                tempV.set(p.worldX, p.currentWorldY + p.needleH + 0.22, p.worldZ);
                 tempV.project(camera);
 
                 if (tempV.z > 1.0 || tempV.x < -1.05 || tempV.x > 1.05 || tempV.y < -1.05 || tempV.y > 1.05) {{
                     p.domElement.style.display = "none";
+                    p.pinMesh.visible = false;
                     return;
                 }}
 
                 p.screenX = (tempV.x * 0.5 + 0.5) * window.innerWidth;
                 p.screenY = (-(tempV.y * 0.5) + 0.5) * window.innerHeight;
                 p.camDist = tempV.z;
+                p.worldDist = Math.sqrt(dist2);
                 visiblePois.push(p);
             }});
 
@@ -2194,8 +2597,8 @@ html_content = f"""<!DOCTYPE html>
             visiblePois.sort((a, b) => (a.priority - b.priority) || (a.camDist - b.camDist));
 
             const isSmallScreen = window.innerWidth <= 768;
-            const boxW = isSmallScreen ? 84 : 110;
-            const boxH = isSmallScreen ? 24 : 32;
+            const boxW = isSmallScreen ? 76 : 96;
+            const boxH = isSmallScreen ? 22 : 28;
 
             const placedBoxes = [];
             visiblePois.forEach(p => {{
@@ -2224,10 +2627,18 @@ html_content = f"""<!DOCTYPE html>
 
                 if (collides && p.priority > 1) {{
                     p.domElement.style.display = "none";
+                    p.pinMesh.visible = false;
                 }} else {{
+                    const distT = Math.max(0, Math.min(1, (p.worldDist - 24) / 72));
+                    const distOpacity = 1.0 - distT * 0.34;
+                    const distScale = 1.0 - distT * 0.16;
+                    p.pinMesh.visible = true;
                     p.domElement.style.display = "block";
                     p.domElement.style.left = clampedX + "px";
                     p.domElement.style.top = clampedY + "px";
+                    p.domElement.style.opacity = distOpacity.toFixed(2);
+                    p.domElement.style.setProperty("--poi-scale", distScale.toFixed(3));
+                    p.domElement.style.zIndex = String(Math.max(1, 50 - Math.round(p.worldDist * 0.35)));
                     placedBoxes.push({{ x0, y0, x1, y1 }});
                 }}
             }});
